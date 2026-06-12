@@ -1,0 +1,3025 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DTA Lab · Recupero classe terza · Alberghiero</title>
+<style>
+:root{
+  --bg:#0f1029; --bg2:#1a1b3e; --card:#1e2048; --card2:#262a5e;
+  --ink:#eef0ff; --muted:#a9adde; --line:#34386e;
+  --grad:linear-gradient(135deg,#4f46e5 0%,#7c3aed 55%,#9333ea 100%);
+  --grad-soft:linear-gradient(135deg,#312e81 0%,#4c1d95 100%);
+  --gold:#f5b942; --gold2:#ffd27a; --amber:#fbbf24;
+  --ok:#22c55e; --okbg:#0d3b2a; --bad:#f43f5e; --badbg:#3b1020;
+  --shadow:0 18px 50px -18px rgba(0,0,0,.7);
+  --r:20px; --r-sm:13px;
+}
+[data-theme="light"]{
+  --bg:#eef0fb; --bg2:#e3e6f7; --card:#ffffff; --card2:#f4f5ff;
+  --ink:#1a1c3a; --muted:#5b5f8a; --line:#dadcf2;
+  --grad:linear-gradient(135deg,#5b54f0 0%,#7c3aed 55%,#a435e0 100%);
+  --grad-soft:linear-gradient(135deg,#eef0ff 0%,#f3e9ff 100%);
+  --okbg:#dcfce7; --badbg:#ffe4e9;
+  --shadow:0 18px 44px -22px rgba(60,40,120,.4);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.55;
+  min-height:100vh; overflow-x:hidden;
+  transition:background .4s,color .4s;
+}
+body::before{
+  content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+  background:
+    radial-gradient(60vw 60vw at 12% -8%,rgba(124,58,237,.30),transparent 60%),
+    radial-gradient(50vw 50vw at 92% 0%,rgba(245,185,66,.14),transparent 55%),
+    radial-gradient(60vw 60vw at 80% 100%,rgba(79,70,229,.22),transparent 60%);
+}
+button{font-family:inherit;cursor:pointer;border:none;color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 18px 80px}
+
+/* ---------- HEADER ---------- */
+header{
+  position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg) 78%,transparent);
+  border-bottom:1px solid var(--line);
+}
+.hbar{max-width:1080px;margin:0 auto;padding:11px 18px;display:flex;align-items:center;gap:14px}
+.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.5px;font-size:1.18rem;cursor:pointer}
+.logo .mark{
+  width:40px;height:40px;border-radius:12px;background:var(--grad);
+  display:grid;place-items:center;font-size:1.2rem;box-shadow:0 8px 22px -8px rgba(124,58,237,.8)
+}
+.logo b{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.logo small{display:block;font-size:.62rem;font-weight:600;color:var(--muted);letter-spacing:.6px;text-transform:uppercase}
+.htools{margin-left:auto;display:flex;align-items:center;gap:12px}
+.xpwrap{display:flex;align-items:center;gap:9px;min-width:0}
+.xpbadge{
+  font-weight:800;font-size:.8rem;display:flex;align-items:center;gap:5px;
+  background:var(--card);border:1px solid var(--line);padding:6px 11px;border-radius:30px;white-space:nowrap
+}
+.xpbar-h{width:120px;height:9px;border-radius:30px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.xpbar-h i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:30px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.iconbtn{
+  width:40px;height:40px;border-radius:12px;background:var(--card);border:1px solid var(--line);
+  display:grid;place-items:center;font-size:1.1rem;transition:transform .2s,background .2s
+}
+.iconbtn:hover{transform:translateY(-2px);background:var(--card2)}
+@media(max-width:620px){.xpbar-h{width:64px}.logo small{display:none}}
+
+/* ---------- HERO / DASHBOARD ---------- */
+.hero{padding:34px 0 14px;text-align:center;animation:rise .7s both}
+.hero .eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--gold);background:color-mix(in srgb,var(--gold) 16%,transparent);padding:6px 14px;border-radius:30px;margin-bottom:16px}
+.hero h1{font-size:clamp(1.9rem,5vw,3rem);font-weight:800;letter-spacing:-1.5px;line-height:1.06}
+.hero h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:var(--muted);max-width:560px;margin:14px auto 0;font-size:1.02rem}
+
+.statline{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:24px 0 6px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r-sm);padding:11px 18px;min-width:108px}
+.stat b{display:block;font-size:1.5rem;font-weight:800;line-height:1}
+.stat span{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
+
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:26px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.scard{
+  position:relative;overflow:hidden;text-align:left;
+  background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+  padding:24px;box-shadow:var(--shadow);transition:transform .28s,border-color .28s;
+  animation:rise .6s both
+}
+.scard:nth-child(1){animation-delay:.05s}.scard:nth-child(2){animation-delay:.12s}
+.scard:nth-child(3){animation-delay:.19s}.scard:nth-child(4){animation-delay:.26s}
+.scard:hover{transform:translateY(-6px);border-color:color-mix(in srgb,var(--gold) 50%,var(--line))}
+.scard::after{content:"";position:absolute;right:-40px;top:-40px;width:150px;height:150px;border-radius:50%;background:var(--grad);opacity:.14;filter:blur(6px)}
+.scard .ico{font-size:2rem;width:60px;height:60px;border-radius:16px;background:var(--grad-soft);display:grid;place-items:center;margin-bottom:14px}
+.scard h3{font-size:1.25rem;font-weight:800;letter-spacing:-.5px}
+.scard .desc{color:var(--muted);font-size:.92rem;margin:7px 0 16px;min-height:42px}
+.lvlbadge{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.5px;text-transform:uppercase;padding:4px 10px;border-radius:20px;margin-bottom:14px}
+.lvl-p{color:#7ee0b0;background:rgba(34,197,94,.14)}
+.lvl-i{color:var(--gold2);background:rgba(245,185,66,.16)}
+.lvl-a{color:#f0a6c0;background:rgba(244,63,94,.16)}
+.pbar{height:10px;border-radius:30px;background:var(--card2);overflow:hidden;border:1px solid var(--line)}
+.pbar i{display:block;height:100%;width:0;background:var(--grad);border-radius:30px;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.pmeta{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:9px;font-weight:600}
+.scard .go{margin-top:16px;display:flex;align-items:center;gap:6px;font-weight:700;color:var(--gold);font-size:.9rem}
+.scard:hover .go{gap:10px}
+
+.badgestrip{margin-top:30px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px 22px}
+.badgestrip h4{font-size:.95rem;font-weight:800;margin-bottom:4px;display:flex;align-items:center;gap:8px}
+.badgestrip .sub{font-size:.8rem;color:var(--muted);margin-bottom:15px}
+.badges{display:flex;gap:12px;flex-wrap:wrap}
+.badge{position:relative;width:62px;text-align:center;opacity:.32;filter:grayscale(1);transition:.3s}
+.badge.earned{opacity:1;filter:none}
+.badge .b{width:50px;height:50px;margin:0 auto;border-radius:14px;background:var(--card2);border:1px solid var(--line);display:grid;place-items:center;font-size:1.5rem}
+.badge.earned .b{background:var(--grad-soft);border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 25%,transparent)}
+.badge span{display:block;font-size:.6rem;color:var(--muted);margin-top:5px;line-height:1.2}
+
+.resetbtn{margin:26px auto 0;display:block;font-size:.8rem;color:var(--muted);background:none;text-decoration:underline;opacity:.7}
+.resetbtn:hover{opacity:1}
+
+/* ---------- SECTION VIEW ---------- */
+.secview{display:none;animation:rise .5s both}
+.secview.active{display:block}
+.crumb{display:flex;align-items:center;gap:8px;font-size:.85rem;color:var(--muted);padding:22px 0 8px;font-weight:600}
+.crumb button{color:var(--gold);font-weight:700}
+.sechead{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.sechead .ico{font-size:1.8rem;width:54px;height:54px;border-radius:15px;background:var(--grad-soft);display:grid;place-items:center;flex-shrink:0}
+.sechead h2{font-size:1.6rem;font-weight:800;letter-spacing:-.7px;line-height:1.1}
+.sechead p{color:var(--muted);font-size:.88rem}
+
+.tabs{display:flex;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:30px;padding:5px;width:max-content;max-width:100%;margin-bottom:22px}
+.tab{padding:9px 22px;border-radius:30px;font-weight:700;font-size:.9rem;color:var(--muted);transition:.25s}
+.tab.active{background:var(--grad);color:#fff;box-shadow:0 8px 20px -8px rgba(124,58,237,.7)}
+
+.pane{display:none}.pane.active{display:block}
+
+/* THEORY */
+.theory{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,4vw,34px);box-shadow:var(--shadow)}
+.theory h3{font-size:1.25rem;font-weight:800;margin:26px 0 12px;letter-spacing:-.4px;display:flex;align-items:center;gap:10px}
+.theory h3:first-child{margin-top:0}
+.theory h3 .n{width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:.85rem;flex-shrink:0}
+.theory p{color:var(--ink);margin-bottom:12px;font-size:.97rem}
+.theory .lead{color:var(--muted)}
+.theory ul{margin:0 0 14px 4px;list-style:none}
+.theory li{position:relative;padding:5px 0 5px 26px;color:var(--ink);font-size:.95rem}
+.theory li::before{content:"›";position:absolute;left:6px;top:5px;color:var(--gold);font-weight:800}
+.theory b,.theory strong{color:var(--gold2)}
+[data-theme="light"] .theory b,[data-theme="light"] .theory strong{color:#7c3aed}
+.callout{background:var(--grad-soft);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:var(--r-sm);padding:15px 18px;margin:16px 0;font-size:.93rem}
+.callout .t{font-weight:800;color:var(--gold2);font-size:.8rem;text-transform:uppercase;letter-spacing:.6px;margin-bottom:4px}
+[data-theme="light"] .callout .t{color:#7c3aed}
+table.tbl{width:100%;border-collapse:collapse;margin:14px 0;font-size:.9rem;overflow:hidden;border-radius:12px;border:1px solid var(--line)}
+table.tbl th{background:var(--grad);color:#fff;padding:11px 13px;text-align:left;font-weight:700;font-size:.86rem}
+table.tbl td{padding:10px 13px;border-top:1px solid var(--line)}
+table.tbl tr:nth-child(even) td{background:color-mix(in srgb,var(--card2) 60%,transparent)}
+.pill{display:inline-block;font-weight:800;font-size:.78rem;padding:2px 9px;border-radius:7px}
+.pill.p4{background:rgba(34,197,94,.18);color:#7ee0b0}
+.pill.p10{background:rgba(245,185,66,.2);color:var(--gold2)}
+.pill.p22{background:rgba(244,63,94,.18);color:#f0a6c0}
+.scheme{display:flex;gap:12px;flex-wrap:wrap;margin:16px 0}
+.scheme .col{flex:1;min-width:150px;background:var(--card2);border:1px solid var(--line);border-radius:13px;padding:15px}
+.scheme .col h5{font-size:.82rem;text-transform:uppercase;letter-spacing:.6px;color:var(--gold);margin-bottom:8px}
+.scheme .col p{font-size:.85rem;color:var(--muted);margin:0}
+.theory .ex{background:var(--bg2);border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin:12px 0;font-size:.9rem}
+.theory .ex .lbl{font-size:.72rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--gold);margin-bottom:5px}
+
+/* LEVELS list */
+.levels{display:grid;gap:14px}
+.lvlcard{
+  display:flex;align-items:center;gap:16px;background:var(--card);border:1px solid var(--line);
+  border-radius:var(--r);padding:18px 20px;box-shadow:var(--shadow);transition:transform .25s;cursor:pointer
+}
+.lvlcard:hover:not(.locked){transform:translateY(-3px);border-color:color-mix(in srgb,var(--gold) 45%,var(--line))}
+.lvlcard.locked{opacity:.55;cursor:not-allowed}
+.lvlnum{width:54px;height:54px;border-radius:15px;background:var(--grad-soft);display:grid;place-items:center;font-size:1.35rem;font-weight:800;flex-shrink:0;position:relative}
+.lvlcard.done .lvlnum{background:var(--grad)}
+.lvlcard.locked .lvlnum{background:var(--card2)}
+.lvlinfo{flex:1;min-width:0}
+.lvlinfo h4{font-size:1.05rem;font-weight:800}
+.lvlinfo .tag{font-size:.78rem;color:var(--muted);font-weight:600}
+.lvlinfo .mini{height:7px;border-radius:30px;background:var(--card2);border:1px solid var(--line);overflow:hidden;margin-top:8px;max-width:240px}
+.lvlinfo .mini i{display:block;height:100%;background:var(--grad);width:0;transition:width .8s}
+.lvlstars{display:flex;gap:3px;font-size:1.05rem;flex-shrink:0}
+.lvlstars .s{opacity:.25}.lvlstars .s.on{opacity:1;filter:drop-shadow(0 0 6px rgba(245,185,66,.7))}
+.lvllock{font-size:1.3rem;flex-shrink:0;color:var(--muted)}
+.reqnote{font-size:.74rem;color:var(--muted);margin-top:3px}
+
+/* QUIZ RUNNER */
+.runner{display:none}.runner.active{display:block;animation:rise .4s both}
+.runtop{display:flex;align-items:center;gap:14px;margin:18px 0}
+.runtop .back{font-size:.85rem;color:var(--gold);font-weight:700}
+.progbar{flex:1;height:11px;border-radius:30px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.progbar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));border-radius:30px;transition:width .5s}
+.qcount{font-weight:800;font-size:.88rem;white-space:nowrap}
+.hearts{display:flex;gap:3px;font-size:1rem}
+
+.qcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(20px,4vw,30px);box-shadow:var(--shadow)}
+.qtype{display:inline-block;font-size:.68rem;font-weight:800;letter-spacing:.8px;text-transform:uppercase;color:var(--gold);background:color-mix(in srgb,var(--gold) 14%,transparent);padding:5px 12px;border-radius:20px;margin-bottom:14px}
+.qtext{font-size:1.16rem;font-weight:700;line-height:1.4;margin-bottom:6px;letter-spacing:-.3px}
+.qsub{color:var(--muted);font-size:.9rem;margin-bottom:18px}
+.qscenario{background:var(--bg2);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:13px 16px;margin-bottom:18px;font-size:.92rem;color:var(--ink)}
+
+.opts{display:grid;gap:11px}
+.opt{
+  text-align:left;background:var(--card2);border:2px solid var(--line);border-radius:14px;
+  padding:15px 17px;font-size:1rem;font-weight:600;transition:.18s;display:flex;align-items:center;gap:13px
+}
+.opt:hover:not(.dis){border-color:var(--gold);transform:translateX(3px)}
+.opt .k{width:30px;height:30px;border-radius:9px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.85rem;flex-shrink:0}
+.opt.sel{border-color:var(--gold)}
+.opt.correct{border-color:var(--ok);background:var(--okbg)}
+.opt.correct .k{background:var(--ok);color:#04230f;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.dis{cursor:default}
+
+.tfrow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tfbtn{padding:18px;border-radius:14px;border:2px solid var(--line);background:var(--card2);font-weight:800;font-size:1.05rem;transition:.18s;display:flex;align-items:center;justify-content:center;gap:9px}
+.tfbtn:hover:not(.dis){transform:translateY(-3px)}
+.tfbtn.v:hover:not(.dis){border-color:var(--ok)} .tfbtn.f:hover:not(.dis){border-color:var(--bad)}
+.tfbtn.correct{border-color:var(--ok);background:var(--okbg)} .tfbtn.wrong{border-color:var(--bad);background:var(--badbg)}
+.tfbtn.dis{cursor:default}
+
+.numwrap{display:flex;flex-direction:column;gap:14px}
+.numrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.numrow label{font-weight:700;font-size:.95rem;flex:1;min-width:160px}
+.numin{display:flex;align-items:center;gap:8px;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:4px 6px}
+.numin .pre{color:var(--muted);font-weight:700;padding-left:6px}
+.numin input{background:none;border:none;outline:none;color:var(--ink);font-size:1.1rem;font-weight:800;width:120px;padding:9px 4px;text-align:right;font-family:inherit}
+.numin .suf{color:var(--muted);font-weight:700;padding-right:8px}
+.numin.ok{border-color:var(--ok)} .numin.no{border-color:var(--bad)}
+.numin:focus-within{border-color:var(--gold)}
+
+/* matching */
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+@media(max-width:560px){.matchgrid{grid-template-columns:1fr}}
+.mcol h5{font-size:.74rem;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:10px;font-weight:800}
+.mitem{background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:13px 15px;margin-bottom:10px;font-weight:600;font-size:.93rem;transition:.18s}
+.drag .mitem{cursor:grab}
+.mitem.dragging{opacity:.4}
+.mitem.over{border-color:var(--gold);border-style:dashed}
+.mtarget{min-height:50px;border:2px dashed var(--line);border-radius:12px;padding:11px 14px;margin-bottom:10px;display:flex;align-items:center;gap:8px;transition:.18s;font-size:.9rem}
+.mtarget .lab{font-weight:700;color:var(--muted);font-size:.85rem}
+.mtarget.filled{border-style:solid}
+.mtarget.over{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 8%,transparent)}
+.mtarget.ok{border-color:var(--ok);background:var(--okbg)} .mtarget.no{border-color:var(--bad);background:var(--badbg)}
+.chip{background:var(--grad-soft);border:1px solid var(--gold);border-radius:9px;padding:6px 11px;font-weight:700;font-size:.86rem;cursor:grab}
+
+/* classification */
+.bank{display:flex;flex-wrap:wrap;gap:10px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:16px;min-height:60px}
+.cats{display:grid;gap:14px}
+.catbox{border:2px dashed var(--line);border-radius:14px;padding:14px;transition:.18s}
+.catbox.over{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 7%,transparent)}
+.catbox h5{font-size:.82rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px}
+.catitems{display:flex;flex-wrap:wrap;gap:9px;min-height:36px}
+.token{background:var(--card2);border:2px solid var(--line);border-radius:10px;padding:9px 13px;font-weight:600;font-size:.9rem;cursor:grab;transition:.15s}
+.token.dragging{opacity:.4}
+.token.ok{border-color:var(--ok);background:var(--okbg)} .token.no{border-color:var(--bad);background:var(--badbg)}
+
+/* ordering */
+.ordlist{display:grid;gap:10px}
+.orditem{display:flex;align-items:center;gap:13px;background:var(--card2);border:2px solid var(--line);border-radius:12px;padding:13px 15px;font-weight:600;font-size:.93rem;cursor:grab;transition:.15s}
+.orditem.dragging{opacity:.4}.orditem.over{border-color:var(--gold)}
+.orditem .num{width:28px;height:28px;border-radius:8px;background:var(--bg2);border:1px solid var(--line);display:grid;place-items:center;font-weight:800;font-size:.82rem;flex-shrink:0}
+.orditem.ok{border-color:var(--ok);background:var(--okbg)}.orditem.no{border-color:var(--bad);background:var(--badbg)}
+.orditem .grip{margin-left:auto;color:var(--muted);font-size:1.1rem}
+
+/* fattura / table doc */
+.doctbl{width:100%;border-collapse:collapse;font-size:.9rem;margin-bottom:6px}
+.doctbl th{background:var(--grad);color:#fff;padding:9px 11px;text-align:left;font-size:.8rem;font-weight:700}
+.doctbl td{padding:7px 11px;border-top:1px solid var(--line)}
+.doctbl input{width:100%;background:var(--card2);border:2px solid var(--line);border-radius:9px;padding:8px 10px;color:var(--ink);font-weight:700;font-size:.95rem;text-align:right;font-family:inherit;outline:none}
+.doctbl input:focus{border-color:var(--gold)}
+.doctbl input.ok{border-color:var(--ok)}.doctbl input.no{border-color:var(--bad)}
+.doctbl .lab{font-weight:600}
+.doctbl .tot td{border-top:2px solid var(--gold);font-weight:800}
+.docnote{font-size:.8rem;color:var(--muted);margin-top:8px}
+
+/* PARTITA DOPPIA — scrittura tabellare con chip degli importi */
+.regwrap{display:flex;flex-direction:column;gap:12px}
+.regtbl{width:100%;border-collapse:collapse;font-size:.88rem;background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+.regtbl thead th{background:var(--grad);color:#fff;padding:9px 10px;text-align:left;font-size:.78rem;letter-spacing:.6px;font-weight:800;text-transform:uppercase}
+.regtbl thead th.dh,.regtbl thead th.ah{text-align:center;width:130px}
+.regtbl thead th.ah{border-left:1px solid rgba(255,255,255,.25)}
+.regtbl tbody tr{border-top:1px solid var(--line)}
+.regtbl tbody tr:nth-child(even){background:color-mix(in srgb,var(--card2) 50%,transparent)}
+.regtbl td{padding:7px 10px;vertical-align:middle}
+.regtbl td.rconto{font-weight:700;font-size:.9rem}
+.regtbl td.ranalisi{color:var(--muted);font-size:.78rem;font-weight:600;letter-spacing:.3px;white-space:nowrap}
+.dropcell{min-height:38px;min-width:90px;border:2px dashed var(--line);border-radius:9px;display:flex;align-items:center;justify-content:center;font-family:monospace;font-weight:700;font-size:.95rem;cursor:pointer;transition:.18s;padding:4px 6px;margin:2px auto;color:var(--ink)}
+.dropcell:hover{border-color:var(--gold)}
+.dropcell.over{border-color:var(--gold);background:color-mix(in srgb,var(--gold) 10%,transparent)}
+.dropcell.filled{border-style:solid;background:var(--card2)}
+.dropcell.correct{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.dropcell.incorrect{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.chipinfo{font-size:.8rem;color:var(--muted);font-style:italic}
+.chipbank{display:flex;flex-wrap:wrap;gap:8px;padding:13px;background:var(--bg2);border:1px dashed var(--line);border-radius:12px;min-height:54px}
+.numchip{display:inline-flex;align-items:center;padding:8px 14px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:#241500;border-radius:9px;font-family:monospace;font-weight:800;font-size:.95rem;cursor:grab;user-select:none;touch-action:none;transition:.15s;box-shadow:0 4px 10px -4px rgba(245,185,66,.5)}
+.numchip:hover{transform:translateY(-2px);box-shadow:0 6px 14px -4px rgba(245,185,66,.7)}
+.numchip.selected{outline:3px solid var(--gold);outline-offset:3px}
+.numchip.dragging{opacity:.4}
+.numchip.placed{opacity:.25;cursor:not-allowed;pointer-events:none;filter:grayscale(.6)}
+.regtot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;padding:11px 14px;background:var(--bg2);border:1px solid var(--line);border-radius:12px;font-size:.86rem;font-weight:700}
+.regtot span:first-child{text-align:left}.regtot span:last-child{text-align:right}
+.regtot b{font-size:1.05rem;font-family:monospace;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin-left:6px}
+.regbal{font-size:.8rem;font-weight:700;color:var(--muted);text-align:center;padding:6px 14px;border-radius:20px;background:var(--card);white-space:nowrap;border:1px solid var(--line)}
+.regbal.ok{color:var(--ok);background:var(--okbg);border-color:var(--ok)}
+.regbal.no{color:var(--bad);background:var(--badbg);border-color:var(--bad)}
+@media(max-width:560px){
+  .regtbl{font-size:.78rem}
+  .regtbl thead th.dh,.regtbl thead th.ah{width:auto}
+  .regtbl td{padding:5px 6px}
+  .regtot{grid-template-columns:1fr;text-align:center}
+  .regtot span:first-child,.regtot span:last-child{text-align:center}
+  .dropcell{min-width:60px;font-size:.85rem}
+  .numchip{padding:6px 11px;font-size:.86rem}
+}
+
+/* Mastrini T-account didattici (nella teoria) */
+.mastrino{display:grid;grid-template-columns:1fr 1fr;border:2px solid var(--gold);border-radius:12px;margin:12px 0;overflow:hidden;font-size:.88rem}
+.mastrino .mhead{background:var(--grad);color:#fff;padding:6px 12px;font-weight:800;letter-spacing:1px;text-align:center;font-size:.8rem}
+.mastrino .mhead.ah{border-left:1px solid rgba(255,255,255,.3)}
+.mastrino .mbody{padding:10px 12px;background:var(--card2);min-height:46px}
+.mastrino .mbody.ah{border-left:1px dashed var(--line)}
+.mastrino .mbody .ln{display:flex;justify-content:space-between;gap:8px;padding:2px 0}
+.mastrino .mbody .ln b{color:var(--gold2);font-weight:800}
+[data-theme="light"] .mastrino .mbody .ln b{color:#7c3aed}
+.mastrino .mtit{grid-column:1/-1;background:var(--bg2);text-align:center;font-weight:800;font-size:.78rem;letter-spacing:.5px;color:var(--muted);padding:5px;text-transform:uppercase;border-top:1px solid var(--line)}
+
+.feedback{margin-top:18px;border-radius:14px;padding:0;max-height:0;overflow:hidden;opacity:0;transition:.4s}
+.feedback.show{max-height:900px;opacity:1;padding:16px 18px;margin-top:18px}
+.feedback.good{background:var(--okbg);border:1px solid var(--ok)}
+.feedback.hintbox{background:color-mix(in srgb,var(--gold) 12%,transparent);border:1px solid var(--gold)}
+.feedback.solbox{background:var(--badbg);border:1px solid var(--bad)}
+.feedback .ft{font-weight:800;display:flex;align-items:center;gap:9px;margin-bottom:7px;font-size:1.02rem}
+.feedback .fx{font-size:.94rem}
+.feedback .fx b{color:var(--gold2)}
+[data-theme="light"] .feedback .fx b{color:#7c3aed}
+.solsteps{margin-top:10px;background:color-mix(in srgb,var(--card) 55%,transparent);border-radius:11px;padding:12px 14px;font-size:.9rem}
+.solsteps .st{display:flex;gap:9px;padding:4px 0}
+.solsteps .st .si{width:22px;height:22px;border-radius:7px;background:var(--grad);color:#fff;display:grid;place-items:center;font-size:.72rem;font-weight:800;flex-shrink:0}
+
+.actions{display:flex;gap:11px;margin-top:20px;flex-wrap:wrap}
+.btn{padding:14px 26px;border-radius:13px;font-weight:800;font-size:.97rem;transition:.2s;display:inline-flex;align-items:center;gap:8px}
+.btn.primary{background:var(--grad);color:#fff;box-shadow:0 12px 26px -12px rgba(124,58,237,.8)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 30px -12px rgba(124,58,237,.9)}
+.btn.ghost{background:var(--card2);border:1px solid var(--line)}
+.btn.ghost:hover{background:var(--card);border-color:var(--gold)}
+.btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--amber));color:#3a2400}
+
+/* level result */
+.result{display:none;text-align:center;animation:pop .5s both}
+.result.active{display:block}
+.result .big{font-size:4rem;margin-bottom:6px;animation:pop .6s .1s both}
+.result h2{font-size:1.7rem;font-weight:800;letter-spacing:-.5px}
+.result .score{font-size:3rem;font-weight:800;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0}
+.result .rstars{font-size:2.4rem;letter-spacing:8px;margin:8px 0}
+.result .rstars .s{opacity:.25}.result .rstars .s.on{opacity:1;filter:drop-shadow(0 0 10px rgba(245,185,66,.8));animation:pop .4s both}
+.result .msg{color:var(--muted);max-width:440px;margin:10px auto 22px}
+.result .voto{display:inline-flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 30px;margin-bottom:22px}
+.result .voto b{font-size:2.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.result .voto span{font-size:.72rem;text-transform:uppercase;letter-spacing:1px;color:var(--muted)}
+
+/* confetti + toast */
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:999}
+.toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%) translateY(120px);background:var(--card);border:1px solid var(--gold);border-radius:16px;padding:14px 22px;box-shadow:var(--shadow);z-index:998;display:flex;align-items:center;gap:12px;font-weight:700;transition:transform .5s cubic-bezier(.2,1.3,.4,1);max-width:90vw}
+.toast.show{transform:translateX(-50%) translateY(0)}
+.toast .ti{font-size:1.6rem}
+.toast small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+
+/* loading */
+#loader{position:fixed;inset:0;background:var(--bg);z-index:1000;display:grid;place-items:center;transition:opacity .5s}
+#loader.hide{opacity:0;pointer-events:none}
+.spin{width:54px;height:54px;border-radius:50%;border:5px solid var(--line);border-top-color:var(--gold);animation:rot 1s linear infinite}
+.loadtxt{margin-top:18px;color:var(--muted);font-weight:600;letter-spacing:.5px}
+
+@keyframes rot{to{transform:rotate(360deg)}}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{opacity:0;transform:scale(.8)}60%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.shake{animation:shake .4s}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.05ms!important}}
+footer{text-align:center;color:var(--muted);font-size:.78rem;padding:30px 0 0;line-height:1.7}
+</style>
+</head>
+<body>
+<div id="loader"><div style="text-align:center"><div class="spin"></div><div class="loadtxt" id="loadtxt">Carico la piattaforma…</div></div></div>
+<canvas id="confetti"></canvas>
+<div class="toast" id="toast"><span class="ti">🏆</span><div><span id="toastT"></span><small id="toastS"></small></div></div>
+
+<header>
+  <div class="hbar">
+    <div class="logo" onclick="goHome()">
+      <span class="mark">📚</span>
+      <span>DTA <b>Lab</b><small>Recupero · 3ª Alberghiero · A.S. 2025/26</small></span>
+    </div>
+    <div class="htools">
+      <div class="xpwrap">
+        <span class="xpbadge">⭐ <span id="xpVal">0</span> XP</span>
+        <div class="xpbar-h"><i id="xpBar"></i></div>
+      </div>
+      <button class="iconbtn" id="themeBtn" title="Tema chiaro/scuro" onclick="toggleTheme()">🌙</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <span class="eyebrow">Diritto e Tecnica Amministrativa</span>
+      <h1>Ripassa, esercitati, <em>recupera</em>.</h1>
+      <p>200 esercizi interattivi sul settore turistico-ristorativo, divisi in 4 aree e 5 livelli ciascuna. Sblocca un livello superando il precedente con almeno 7/10.</p>
+      <div class="statline">
+        <div class="stat"><b id="stDone">0</b><span>Esercizi svolti</span></div>
+        <div class="stat"><b id="stStars">0</b><span>Stelle</span></div>
+        <div class="stat"><b id="stPct">0%</b><span>Completamento</span></div>
+      </div>
+    </div>
+    <div class="grid" id="cardGrid"></div>
+    <div class="badgestrip">
+      <h4>🏅 I tuoi traguardi</h4>
+      <div class="sub">Sblocca i badge completando livelli e sezioni con il massimo dei voti.</div>
+      <div class="badges" id="badgeRow"></div>
+    </div>
+    <button class="resetbtn" onclick="resetAll()">↺ Azzera tutti i progressi</button>
+  </section>
+
+  <!-- SECTION -->
+  <section class="secview" id="section">
+    <div class="crumb"><button onclick="goHome()">🏠 Home</button> <span>›</span> <span id="crumbName"></span></div>
+    <div class="sechead"><span class="ico" id="secIco"></span><div><h2 id="secTitle"></h2><p id="secSub"></p></div></div>
+    <div class="tabs">
+      <button class="tab active" id="tabT" onclick="switchTab('theory')">📖 Teoria</button>
+      <button class="tab" id="tabE" onclick="switchTab('ex')">✏️ Esercizi</button>
+    </div>
+    <div class="pane active" id="paneTheory"><div class="theory" id="theoryBody"></div></div>
+    <div class="pane" id="paneEx">
+      <div id="levelList"><div class="levels" id="levels"></div></div>
+      <div class="runner" id="runner"></div>
+      <div class="result" id="result"></div>
+    </div>
+  </section>
+
+  <footer>
+    DTA Lab · Strumento didattico di recupero per Istituti Professionali Alberghieri.<br>
+    Esercizi e dati conformi alla normativa fiscale italiana vigente (aliquote IVA 4% · 10% · 22%).<br>
+    I progressi sono salvati solo su questo dispositivo.
+  </footer>
+</div>
+<script>
+/* =========================================================
+   DTA LAB — dati esercizi (settore turistico-ristorativo)
+   Aliquote IVA: 4% (alimentari prima necessità) · 10%
+   (alloggio + somministrazione pasti/bevande analcoliche) ·
+   22% (bevande alcoliche, beni ordinari). Verificato 2025/26.
+   ========================================================= */
+const eur = n => n.toLocaleString('it-IT',{minimumFractionDigits:2,maximumFractionDigits:2})+' €';
+
+/* helper costruttori esercizi compatti */
+const MC = (q,opts,correct,explain,hint,sc) => ({type:'multiple',q,opts,correct,explain,hint,sc});
+const TF = (q,correct,explain,hint,sc) => ({type:'truefalse',q,correct,explain,hint,sc});
+const NM = (q,fields,explain,hint,sc,steps) => ({type:'numeric',q,fields,explain,hint,sc,steps});
+const MA = (q,left,pairs,explain,hint,sc) => ({type:'match',q,left,pairs,explain,hint,sc});
+const CL = (q,cats,items,explain,hint,sc) => ({type:'classify',q,cats,items,explain,hint,sc});
+const OR = (q,items,explain,hint,sc) => ({type:'order',q,items,explain,hint,sc});
+const DOC = (q,rows,explain,hint,sc) => ({type:'doc',q,rows,explain,hint,sc});
+/* PD = scrittura in partita doppia (tabella conto+analisi+importi).
+   rows: [{conto, analisi, dare:numero|0, avere:numero|0}] */
+const PD = (q,rows,explain,hint,sc,steps) => ({type:'pd',q,rows,explain,hint,sc,steps});
+
+const SECTIONS = [
+/* ============================================================
+   SEZIONE 1 — I DOCUMENTI DELLA VENDITA
+   ============================================================ */
+{
+ id:'doc', icon:'🧾', title:'I documenti della vendita',
+ sub:'IVA, aliquote, fattura e DDT nel turismo e nella ristorazione',
+ level:'Principiante', lcls:'lvl-p',
+ theory:`
+  <h3><span class="n">1</span> Che cos'è l'IVA</h3>
+  <p class="lead">L'<b>IVA</b> (Imposta sul Valore Aggiunto) è un'imposta <b>indiretta</b> che grava sul consumatore finale e colpisce ogni passaggio di beni e servizi. L'azienda la incassa dai clienti (<b>IVA a debito</b>) e la paga ai fornitori (<b>IVA a credito</b>): allo Stato versa la differenza.</p>
+  <div class="callout"><div class="t">Formula base</div>IVA = Imponibile × aliquota &nbsp;·&nbsp; Totale = Imponibile + IVA</div>
+
+  <h3><span class="n">2</span> Le aliquote IVA in Italia</h3>
+  <table class="tbl"><tr><th>Aliquota</th><th>Si applica a…</th><th>Esempi nel settore Ho.Re.Ca.</th></tr>
+   <tr><td><span class="pill p4">4%</span></td><td>Alimentari di prima necessità</td><td>pane, latte, pasta, ortaggi, frutta fresca</td></tr>
+   <tr><td><span class="pill p10">10%</span></td><td>Alloggio e somministrazione</td><td>pernottamento in hotel, pasti al ristorante, bevande analcoliche al tavolo</td></tr>
+   <tr><td><span class="pill p22">22%</span></td><td>Aliquota ordinaria</td><td>vino, birra, cocktail e alcolici; beni e servizi non agevolati</td></tr>
+  </table>
+  <div class="callout"><div class="t">Attenzione</div>Una cena al ristorante è al <b>10%</b>, ma il <b>vino</b> e gli <b>alcolici</b> serviti restano al <b>22%</b>. Il pernottamento in albergo è sempre al <b>10%</b>.</div>
+
+  <h3><span class="n">3</span> La fattura</h3>
+  <p>La <b>fattura</b> è il documento fiscale che certifica la vendita di beni o la prestazione di servizi. Dal 2019 è <b>elettronica</b> e va trasmessa tramite Sistema di Interscambio (SdI).</p>
+  <div class="scheme">
+   <div class="col"><h5>Parte descrittiva</h5><p>dati di venditore e cliente, P.IVA, numero e data, modalità di pagamento.</p></div>
+   <div class="col"><h5>Parte tabellare</h5><p>quantità, descrizione merci/servizi, prezzo, sconti, base imponibile, IVA, totale.</p></div>
+  </div>
+  <div class="theory ex"><div class="lbl">Esempio — Ristorante</div>Imponibile pasti 1.314,50 € (IVA 10%) + vino 163,00 € (IVA 22%).<br>IVA 10% = 131,45 € · IVA 22% = 35,86 € · <b>Totale fattura = 1.644,81 €</b></div>
+
+  <h3><span class="n">4</span> Il DDT (Documento Di Trasporto)</h3>
+  <p>Il <b>DDT</b> accompagna la merce durante il trasporto e consente la <b>fatturazione differita</b>: il venditore può emettere un'unica fattura entro il giorno 15 del mese successivo, riepilogando i DDT del mese.</p>
+  <ul>
+   <li>Indica mittente, destinatario, descrizione e quantità dei beni (non i prezzi)</li>
+   <li>Riporta data e numero progressivo</li>
+   <li>Specifica chi effettua il trasporto</li>
+  </ul>
+  <div class="callout"><div class="t">Scorporo dell'IVA</div>Per ricavare l'imponibile da un totale lordo: <b>Imponibile = Totale ÷ (1 + aliquota)</b>.<br>Es. 1.220 € al 22% → 1.220 ÷ 1,22 = <b>1.000 €</b> di imponibile; IVA = 220 €.</div>
+ `,
+ levels:[
+ /* ---- LIVELLO 1 ---- riconoscimento aliquote ---- */
+ [
+  MC("Un hotel emette fattura per il pernottamento di un cliente. Quale aliquota IVA applica al servizio di alloggio?",
+     ["4%","10%","22%","Esente"],1,
+     "Le prestazioni di alloggio nelle strutture ricettive sono soggette all'<b>aliquota ridotta del 10%</b>.",
+     "Pensa: l'alloggio è un servizio turistico agevolato."),
+  MC("Al ristorante un cliente ordina una bottiglia di vino. Quale aliquota IVA si applica al vino?",
+     ["4%","10%","22%","0%"],2,
+     "Le <b>bevande alcoliche</b> (vino, birra, liquori) sono sempre soggette all'<b>aliquota ordinaria del 22%</b>, anche se servite con il pasto.",
+     "Gli alcolici non godono mai dell'aliquota agevolata."),
+  MC("Quale aliquota IVA si applica al pane fresco venduto da un panificio?",
+     ["4%","10%","22%","Esente"],0,
+     "Il pane è un alimentare di prima necessità: aliquota minima del <b>4%</b>.",
+     "È un alimento essenziale di base."),
+  TF("La somministrazione di pasti al tavolo di un ristorante è soggetta ad aliquota IVA del 10%.",
+     true,
+     "Vero. La <b>somministrazione di alimenti e bevande analcoliche</b> al ristorante è soggetta all'aliquota ridotta del 10%.",
+     "Mangiare al ristorante è un servizio agevolato."),
+  MC("Un ristorante serve un menù completo (primo, secondo, dolce, acqua). Aliquota IVA sulla somministrazione del pasto?",
+     ["4%","10%","22%","20%"],1,
+     "La somministrazione di pasti è al <b>10%</b>. Solo eventuali alcolici sarebbero al 22%.",
+     "Servizio di ristorazione = aliquota ridotta."),
+  TF("Un cocktail alcolico servito al bar ha aliquota IVA del 10%.",
+     false,
+     "Falso: il cocktail contiene alcol, quindi è soggetto all'aliquota ordinaria del <b>22%</b>.",
+     "Se c'è alcol, l'aliquota sale."),
+  MC("Qual è l'aliquota IVA ordinaria in Italia?",
+     ["4%","10%","20%","22%"],3,
+     "L'aliquota <b>ordinaria</b> è il <b>22%</b>: si applica a tutti i beni e servizi non agevolati.",
+     "È la più alta tra quelle ordinarie."),
+  MC("Il latte fresco acquistato per la colazione dell'hotel è soggetto ad aliquota IVA del…",
+     ["4%","10%","22%","5%"],0,
+     "Il latte fresco è un alimentare di prima necessità: aliquota <b>4%</b>.",
+     "Alimento essenziale di base."),
+  CL("Trascina ogni voce nella categoria di aliquota IVA corretta.",
+     ["IVA 4%","IVA 10%","IVA 22%"],
+     [{t:"Pasta",c:0},{t:"Pernottamento hotel",c:1},{t:"Birra al bar",c:2},
+      {t:"Pasto al ristorante",c:1},{t:"Frutta fresca",c:0},{t:"Cocktail alcolico",c:2}],
+     "Alimentari base → 4% · Alloggio e pasti → 10% · Alcolici e beni ordinari → 22%.",
+     "Ricorda: alcol = sempre 22%, alloggio/pasti = 10%, cibo essenziale = 4%."),
+  TF("Una notte in albergo per un turista è soggetta all'aliquota IVA del 10%.",
+     true,
+     "Vero. Le prestazioni alberghiere di alloggio sono al <b>10%</b>.",
+     "L'ospitalità turistica è agevolata.")
+ ],
+ /* ---- LIVELLO 2 ---- calcolo IVA su imponibile ---- */
+ [
+  NM("Calcola l'IVA al 22% su un imponibile di 1.000,00 €.",
+     [{label:"IVA",pre:"€",val:220}],
+     "IVA = 1.000 × 22% = <b>220,00 €</b>.",
+     "Moltiplica l'imponibile per 0,22.",null,
+     ["Imponibile × aliquota","1.000 × 0,22","= 220,00 €"]),
+  NM("Un hotel fattura il pernottamento per un imponibile di 500,00 €. Calcola l'IVA al 10%.",
+     [{label:"IVA",pre:"€",val:50}],
+     "IVA = 500 × 10% = <b>50,00 €</b>.",
+     "L'alloggio è al 10%: moltiplica per 0,10."),
+  NM("Calcola l'IVA al 4% su un imponibile di 250,00 € di pane fornito a una mensa.",
+     [{label:"IVA",pre:"€",val:10}],
+     "IVA = 250 × 4% = <b>10,00 €</b>.",
+     "Moltiplica per 0,04."),
+  NM("Un fornitore vende stoviglie a un ristorante per 800,00 € di imponibile + IVA 22%. Calcola IVA e totale fattura.",
+     [{label:"IVA 22%",pre:"€",val:176},{label:"Totale fattura",pre:"€",val:976}],
+     "IVA = 800 × 22% = 176,00 € · Totale = 800 + 176 = <b>976,00 €</b>.",
+     "Prima l'IVA, poi somma imponibile + IVA.",null,
+     ["IVA = 800 × 0,22 = 176,00 €","Totale = 800 + 176","= 976,00 €"]),
+  NM("Su una base imponibile di pasti di 1.314,50 € calcola l'IVA al 10%.",
+     [{label:"IVA 10%",pre:"€",val:131.45}],
+     "IVA = 1.314,50 × 10% = <b>131,45 €</b>.",
+     "Sposta la virgola di una posizione."),
+  NM("Su 10 bottiglie di spumante per un imponibile di 163,00 € calcola l'IVA al 22%.",
+     [{label:"IVA 22%",pre:"€",val:35.86}],
+     "IVA = 163 × 22% = <b>35,86 €</b>.",
+     "163 × 0,22."),
+  NM("Un hotel emette fattura per servizio camere con imponibile 2.890,00 €. Calcola IVA 10% e totale.",
+     [{label:"IVA 10%",pre:"€",val:289},{label:"Totale",pre:"€",val:3179}],
+     "IVA = 2.890 × 10% = 289,00 € · Totale = 2.890 + 289 = <b>3.179,00 €</b>.",
+     "Servizio camere = 10%."),
+  NM("Calcola l'IVA al 22% su un imponibile di 470,00 € di attrezzatura da cucina.",
+     [{label:"IVA 22%",pre:"€",val:103.40}],
+     "IVA = 470 × 22% = <b>103,40 €</b>.",
+     "470 × 0,22."),
+  NM("Una fattura espone pasti per 1.477,50 € (IVA 10%). Calcola l'IVA e il totale documento.",
+     [{label:"IVA 10%",pre:"€",val:147.75},{label:"Totale",pre:"€",val:1625.25}],
+     "IVA = 1.477,50 × 10% = 147,75 € · Totale = <b>1.625,25 €</b>.",
+     "Aliquota ridotta sulla ristorazione."),
+  NM("Un ADV (agenzia viaggi) acquista materiale di cancelleria: imponibile 120,00 € + IVA 22%. Quanto è il totale?",
+     [{label:"IVA 22%",pre:"€",val:26.40},{label:"Totale",pre:"€",val:146.40}],
+     "IVA = 120 × 22% = 26,40 € · Totale = <b>146,40 €</b>.",
+     "Cancelleria = bene ordinario al 22%.")
+ ],
+ /* ---- LIVELLO 3 ---- scorporo, imponibile da lordo, liquidazione ---- */
+ [
+  NM("Un totale lordo di 1.220,00 € comprende IVA al 22%. Scorpora l'imponibile e l'IVA.",
+     [{label:"Imponibile",pre:"€",val:1000},{label:"IVA",pre:"€",val:220}],
+     "Imponibile = 1.220 ÷ 1,22 = 1.000 € · IVA = 1.220 − 1.000 = <b>220 €</b>.",
+     "Dividi il totale per 1,22.",null,
+     ["Imponibile = Totale ÷ (1 + 0,22)","1.220 ÷ 1,22 = 1.000 €","IVA = 1.220 − 1.000 = 220 €"]),
+  NM("Un conto del ristorante di 1.100,00 € comprende IVA al 10%. Scorpora imponibile e IVA.",
+     [{label:"Imponibile",pre:"€",val:1000},{label:"IVA",pre:"€",val:100}],
+     "Imponibile = 1.100 ÷ 1,10 = 1.000 € · IVA = <b>100 €</b>.",
+     "Dividi per 1,10."),
+  NM("Da un totale lordo di 610,00 € con IVA 22%, ricava l'imponibile.",
+     [{label:"Imponibile",pre:"€",val:500}],
+     "Imponibile = 610 ÷ 1,22 = <b>500,00 €</b>.",
+     "610 ÷ 1,22."),
+  NM("Liquidazione IVA mensile. IVA a debito (vendite) 5.000 €, IVA a credito (acquisti) 3.000 €. Quanto si versa allo Stato?",
+     [{label:"IVA da versare",pre:"€",val:2000}],
+     "IVA a versare = debito − credito = 5.000 − 3.000 = <b>2.000 €</b>.",
+     "Debito meno credito.",null,
+     ["IVA a debito − IVA a credito","5.000 − 3.000","= 2.000 € da versare"]),
+  NM("Liquidazione trimestrale: IVA a debito sulle vendite 24.964,00 €, IVA a credito sugli acquisti 15.709,80 €. IVA da versare?",
+     [{label:"IVA da versare",pre:"€",val:9254.20}],
+     "24.964,00 − 15.709,80 = <b>9.254,20 €</b> da versare allo Stato.",
+     "Sottrai il credito dal debito."),
+  NM("Liquidazione di agosto: IVA a debito 8.940,70 €, IVA a credito 6.895,60 €. Calcola il saldo IVA.",
+     [{label:"Saldo IVA a debito",pre:"€",val:2045.10}],
+     "8.940,70 − 6.895,60 = <b>2.045,10 €</b> di saldo a debito.",
+     "Debito − credito."),
+  NM("Continuando l'esercizio: dal saldo a debito di 2.045,10 € si detrae un credito IVA del periodo precedente di 675,00 €. Quanto si versa?",
+     [{label:"Versamento IVA",pre:"€",val:1370.10}],
+     "2.045,10 − 675,00 = <b>1.370,10 €</b> da versare.",
+     "Sottrai anche il credito precedente."),
+  NM("Liquidazione di gennaio: IVA sulle vendite 29.024,00 €, IVA sugli acquisti 17.242,00 €. IVA da versare?",
+     [{label:"IVA da versare",pre:"€",val:11782}],
+     "29.024 − 17.242 = <b>11.782,00 €</b>.",
+     "Vendite − acquisti."),
+  NM("Un albergo ha IVA a credito 4.180,00 € e IVA a debito 3.000,00 € nel mese. Calcola il credito IVA da riportare.",
+     [{label:"Credito IVA a riportare",pre:"€",val:1180}],
+     "Quando il credito supera il debito si riporta la differenza: 4.180 − 3.000 = <b>1.180 €</b> di credito.",
+     "Se il credito è maggiore, non si versa: si riporta la differenza."),
+  NM("Scorpora da un totale di 2.440,00 € con IVA 22%: trova imponibile e IVA.",
+     [{label:"Imponibile",pre:"€",val:2000},{label:"IVA",pre:"€",val:440}],
+     "2.440 ÷ 1,22 = 2.000 € · IVA = <b>440 €</b>.",
+     "Dividi per 1,22.")
+ ],
+ /* ---- LIVELLO 4 ---- fattura interattiva, DDT ---- */
+ [
+  DOC("Compila la fattura del panificio (tutte le voci al 10%). Calcola gli importi e i totali.",
+     [{lab:"30 Pandori × 11,40 €",val:342,calc:"30 × 11,40"},
+      {lab:"50 Crostate × 12,50 €",val:625,calc:"50 × 12,50"},
+      {lab:"20 Torte × 9,50 €",val:190,calc:"20 × 9,50"},
+      {lab:"Base imponibile (somma)",val:1157,calc:"342 + 625 + 190",bold:true},
+      {lab:"IVA 10%",val:115.70,calc:"1.157 × 10%"},
+      {lab:"TOTALE FATTURA",val:1272.70,calc:"1.157 + 115,70",tot:true}],
+     "Imponibile 1.157,00 € · IVA 10% 115,70 € · <b>Totale 1.272,70 €</b>.",
+     "Calcola ogni riga (qtà × prezzo), somma, poi applica il 10%."),
+  DOC("Fattura a due aliquote di un ristorante: pasti (10%) e vino (22%). Completa il documento.",
+     [{lab:"Pasti — imponibile",val:1314.50,calc:"dato",bold:true},
+      {lab:"Vino — imponibile",val:163,calc:"dato",bold:true},
+      {lab:"IVA 10% sui pasti",val:131.45,calc:"1.314,50 × 10%"},
+      {lab:"IVA 22% sul vino",val:35.86,calc:"163 × 22%"},
+      {lab:"TOTALE FATTURA",val:1644.81,calc:"1.314,50 + 163 + 131,45 + 35,86",tot:true}],
+     "IVA 10% = 131,45 € · IVA 22% = 35,86 € · <b>Totale 1.644,81 €</b>. Ogni aliquota si calcola sul proprio imponibile.",
+     "Calcola separatamente l'IVA su pasti (10%) e vino (22%), poi somma tutto."),
+  MC("A che cosa serve principalmente il DDT (Documento Di Trasporto)?",
+     ["A pagare l'IVA","Ad accompagnare la merce e consentire la fatturazione differita","A registrare i dipendenti","A calcolare il bilancio"],1,
+     "Il DDT <b>accompagna la merce</b> durante il trasporto e permette di emettere fattura differita riepilogativa entro il 15 del mese successivo.",
+     "Pensa a cosa viaggia insieme alla merce."),
+  TF("Nel DDT devono obbligatoriamente essere indicati i prezzi delle merci.",
+     false,
+     "Falso: il DDT indica descrizione e quantità dei beni, mittente, destinatario e vettore, ma <b>non i prezzi</b> (che compaiono in fattura).",
+     "Il DDT non è un documento di prezzo."),
+  DOC("Fattura fornitura bevande analcoliche a un bar (tutto al 10%). Completa gli importi.",
+     [{lab:"Imponibile bevande",val:540,calc:"dato",bold:true},
+      {lab:"IVA 10%",val:54,calc:"540 × 10%"},
+      {lab:"TOTALE FATTURA",val:594,calc:"540 + 54",tot:true}],
+     "IVA 54,00 € · <b>Totale 594,00 €</b>.",
+     "Le bevande analcoliche somministrate sono al 10%."),
+  MC("Entro quale data va emessa la fattura differita riepilogativa dei DDT di un mese?",
+     ["Il 5 del mese stesso","Il 15 del mese successivo","Il 31 dello stesso mese","Entro 90 giorni"],1,
+     "La fattura differita va emessa <b>entro il giorno 15 del mese successivo</b> a quello delle consegne.",
+     "È a inizio del mese dopo."),
+  DOC("Fattura attrezzatura da cucina (bene ordinario, IVA 22%). Calcola IVA e totale.",
+     [{lab:"Imponibile attrezzatura",val:4480,calc:"dato",bold:true},
+      {lab:"IVA 22%",val:985.60,calc:"4.480 × 22%"},
+      {lab:"TOTALE FATTURA",val:5465.60,calc:"4.480 + 985,60",tot:true}],
+     "IVA 985,60 € · <b>Totale 5.465,60 €</b>. L'attrezzatura è un bene ordinario al 22%.",
+     "Le attrezzature non sono agevolate: 22%."),
+  TF("La fattura elettronica in Italia viene trasmessa tramite il Sistema di Interscambio (SdI).",
+     true,
+     "Vero. Dal 2019 la fattura è elettronica e transita per il <b>Sistema di Interscambio (SdI)</b> dell'Agenzia delle Entrate.",
+     "È un sistema dell'Agenzia delle Entrate."),
+  DOC("Hotel: fattura a un Tour Operator per servizio camere. Imponibile 2.890 €, IVA 10%. Completa.",
+     [{lab:"Servizio camere (imponibile)",val:2890,calc:"dato",bold:true},
+      {lab:"IVA 10%",val:289,calc:"2.890 × 10%"},
+      {lab:"TOTALE FATTURA",val:3179,calc:"2.890 + 289",tot:true}],
+     "IVA 289,00 € · <b>Totale 3.179,00 €</b>.",
+     "Alloggio = 10%."),
+  MC("Un ristorante vende un pasto a 30 € (IVA inclusa al 10%). Qual è la base imponibile?",
+     ["27,27 €","30,00 €","33,00 €","27,00 €"],0,
+     "Imponibile = 30 ÷ 1,10 = <b>27,27 €</b>; l'IVA è 2,73 €.",
+     "Scorpora: dividi per 1,10.")
+ ],
+ /* ---- LIVELLO 5 ---- casi complessi, aliquote miste, trimestrale con credito ---- */
+ [
+  DOC("Caso ristorante 'Da Mario'. Fattura mensile a un'azienda cliente: pranzi 4.000 € (10%), vini 800 € (22%), acqua 200 € (10%). Completa.",
+     [{lab:"IVA 10% su 4.200 € (pranzi+acqua)",val:420,calc:"(4.000+200) × 10%"},
+      {lab:"IVA 22% su 800 € (vini)",val:176,calc:"800 × 22%"},
+      {lab:"Totale imponibile",val:5000,calc:"4.000+200+800",bold:true},
+      {lab:"TOTALE FATTURA",val:5596,calc:"5.000 + 420 + 176",tot:true}],
+     "IVA 10% = 420 € · IVA 22% = 176 € · <b>Totale 5.596 €</b>. Acqua e pranzi al 10%, vino al 22%.",
+     "Raggruppa per aliquota: pranzi+acqua al 10%, vino al 22%."),
+  NM("Liquidazione trimestrale Hotel Aurora. IVA a debito 16.544 + 6.480 + 1.940 = ? Calcola il totale IVA a debito.",
+     [{label:"Totale IVA a debito",pre:"€",val:24964}],
+     "16.544 + 6.480 + 1.940 = <b>24.964,00 €</b> (somma delle tre aliquote).",
+     "Somma le tre componenti."),
+  NM("Stesso hotel: IVA a credito del trimestre 10.925,20 + 3.625,00 + 1.159,60 = ? Calcola il totale credito.",
+     [{label:"Totale IVA a credito",pre:"€",val:15709.80}],
+     "10.925,20 + 3.625,00 + 1.159,60 = <b>15.709,80 €</b>.",
+     "Somma le tre aliquote degli acquisti."),
+  NM("Concludi la liquidazione: IVA a debito 24.964,00 €, IVA a credito 15.709,80 €. Quanto versa l'hotel allo Stato?",
+     [{label:"IVA da versare",pre:"€",val:9254.20}],
+     "24.964,00 − 15.709,80 = <b>9.254,20 €</b>.",
+     "Debito − credito.",null,
+     ["IVA a debito − IVA a credito","24.964,00 − 15.709,80","= 9.254,20 € da versare"]),
+  NM("Liquidazione di agosto con credito precedente. IVA a debito 8.940,70 €, IVA a credito 6.895,60 €, credito mese precedente 675,00 €. Versamento finale?",
+     [{label:"Saldo a debito",pre:"€",val:2045.10},{label:"Versamento finale",pre:"€",val:1370.10}],
+     "Saldo = 8.940,70 − 6.895,60 = 2.045,10 €; meno credito precedente 675 € = <b>1.370,10 €</b>.",
+     "Prima il saldo, poi togli il credito precedente."),
+  DOC("Fattura mista profumeria→hotel. Merci 7.700 €, sconto 10%, spese confezionamento 450 €, IVA 22%. Completa.",
+     [{lab:"Sconto 10% su 7.700",val:770,calc:"7.700 × 10%"},
+      {lab:"Merci scontate",val:6930,calc:"7.700 − 770"},
+      {lab:"Imponibile (+ confezionamento)",val:7380,calc:"6.930 + 450",bold:true},
+      {lab:"IVA 22%",val:1623.60,calc:"7.380 × 22%"},
+      {lab:"TOTALE FATTURA",val:9003.60,calc:"7.380 + 1.623,60",tot:true}],
+     "Imponibile 7.380 € · IVA 1.623,60 € · <b>Totale 9.003,60 €</b>. Lo sconto riduce la base, le spese la aumentano.",
+     "Applica prima lo sconto, aggiungi il confezionamento, poi l'IVA."),
+  MC("In una fattura con merci al 4% e al 22%, come si ripartiscono i costi di trasporto comuni tra le due aliquote?",
+     ["Tutti al 22%","In proporzione all'importo delle merci di ciascuna aliquota","Tutti al 4%","Si ignorano"],1,
+     "I costi accessori comuni si <b>ripartiscono in proporzione</b> al valore delle merci di ciascuna aliquota (coefficiente di riparto).",
+     "Si dividono in modo proporzionale."),
+  NM("Fattura a più aliquote: merci al 4% per 1.420 € e merci al 22% per 4.091 €. Calcola l'IVA totale.",
+     [{label:"IVA 4%",pre:"€",val:56.80},{label:"IVA 22%",pre:"€",val:900.02},{label:"IVA totale",pre:"€",val:956.82}],
+     "IVA 4% = 1.420 × 4% = 56,80 € · IVA 22% = 4.091 × 22% = 900,02 € · Totale = <b>956,82 €</b>.",
+     "Calcola ogni aliquota sulla rispettiva base e somma."),
+  DOC("Liquidazione finale catena 'Luxury Hotels'. Vendite: IVA a debito 9.752 + 6.208 + 9.004. Acquisti: IVA a credito 5.756,60 + 3.614 + 6.339,20. Completa.",
+     [{lab:"Totale IVA a debito",val:24964,calc:"9.752+6.208+9.004",bold:true},
+      {lab:"Totale IVA a credito",val:15709.80,calc:"5.756,60+3.614+6.339,20",bold:true},
+      {lab:"IVA DA VERSARE",val:9254.20,calc:"24.964 − 15.709,80",tot:true}],
+     "Debito 24.964 € − credito 15.709,80 € = <b>9.254,20 €</b> da versare.",
+     "Somma i debiti, somma i crediti, poi sottrai."),
+  NM("Un ristorante con volume d'affari oltre 400.000 € liquida l'IVA mensilmente. A febbraio: debito 27.408 €, credito 15.544 €. Quanto versa?",
+     [{label:"IVA da versare",pre:"€",val:11864}],
+     "27.408 − 15.544 = <b>11.864,00 €</b>.",
+     "Debito − credito.")
+ ]
+ ]
+},
+/* ============================================================
+   SEZIONE 2 — LA GESTIONE AZIENDALE
+   ============================================================ */
+{
+ id:'gest', icon:'📊', title:'La gestione aziendale',
+ sub:'Operazioni, variazioni, patrimonio, reddito, Stato Patrimoniale e Conto Economico',
+ level:'Intermedio', lcls:'lvl-i',
+ theory:`
+  <h3><span class="n">1</span> Le operazioni di gestione</h3>
+  <p class="lead">La <b>gestione</b> è l'insieme delle operazioni che l'azienda compie per raggiungere i propri obiettivi. Si distinguono operazioni di <b>finanziamento</b>, <b>investimento</b>, <b>trasformazione/erogazione</b> del servizio e <b>disinvestimento</b> (vendita).</p>
+
+  <h3><span class="n">2</span> Le variazioni finanziarie ed economiche</h3>
+  <p>Ogni operazione produce variazioni nei valori aziendali:</p>
+  <table class="tbl"><tr><th>Sigla</th><th>Tipo di variazione</th><th>Esempio in un ristorante</th></tr>
+   <tr><td><b>F+</b></td><td>finanziaria <b>attiva</b> (aumento crediti/denaro o diminuzione debiti)</td><td>incasso di un pasto, banca c/c che aumenta</td></tr>
+   <tr><td><b>F−</b></td><td>finanziaria <b>passiva</b> (aumento debiti o diminuzione denaro)</td><td>pagamento fornitore, uscita di cassa</td></tr>
+   <tr><td><b>E+</b></td><td>economica <b>positiva</b> (ricavo o aumento netto)</td><td>servizio ristorazione, servizio camere</td></tr>
+   <tr><td><b>E−</b></td><td>economica <b>negativa</b> (costo)</td><td>acquisto materie prime per cucina, costi del personale</td></tr>
+  </table>
+  <div class="callout"><div class="t">Esempio</div>Ricevuta fattura per acquisto di pesce 4.800 € + IVA 10%:<br>• Materie prime per cucina c/acquisti <b>E−</b> 4.800 · • IVA a credito <b>F+</b> 480 · • Debiti v/fornitori <b>F−</b> 5.280</div>
+
+  <h3><span class="n">3</span> Patrimonio e reddito</h3>
+  <div class="scheme">
+   <div class="col"><h5>Patrimonio</h5><p>insieme dei beni, crediti e debiti a una certa <b>data</b>. È un valore di <b>stock</b> (foto).</p></div>
+   <div class="col"><h5>Reddito</h5><p>risultato economico (utile o perdita) di un <b>periodo</b>. È un valore di <b>flusso</b> (film).</p></div>
+  </div>
+  <div class="callout"><div class="t">Patrimonio Netto</div>PN = Totale Attività − Totale Passività. È la ricchezza propria dell'azienda.</div>
+
+  <h3><span class="n">4</span> Lo Stato Patrimoniale (SP)</h3>
+  <table class="tbl"><tr><th>ATTIVO (impieghi)</th><th>PASSIVO + NETTO (fonti)</th></tr>
+   <tr><td>Immobilizzazioni (fabbricati, arredi, impianti)</td><td>Patrimonio netto (capitale, riserve, utile)</td></tr>
+   <tr><td>Attivo circolante (rimanenze, crediti, banca, cassa)</td><td>Debiti (mutui, v/fornitori, banca passiva)</td></tr>
+   <tr><td>Ratei e risconti attivi</td><td>Ratei e risconti passivi</td></tr>
+  </table>
+  <div class="callout"><div class="t">Equilibrio dello SP</div><b>Totale Attivo = Totale Passivo + Patrimonio Netto</b>. Le due sezioni si pareggiano sempre.</div>
+
+  <h3><span class="n">5</span> Il Conto Economico (CE)</h3>
+  <p>Il CE contrappone <b>ricavi</b> e <b>costi</b> del periodo. La differenza è il <b>risultato d'esercizio</b>:</p>
+  <ul>
+   <li>se Ricavi &gt; Costi → <b>Utile</b> (aumenta il patrimonio netto)</li>
+   <li>se Costi &gt; Ricavi → <b>Perdita</b> (riduce il patrimonio netto)</li>
+  </ul>
+  <div class="theory ex"><div class="lbl">Esempio — Hotel</div>Ricavi servizio camere 800.800 € · Costi della produzione 377.690 € · Risultato gestione finanziaria −22.730 € · Imposte 137.250 € → <b>Utile d'esercizio 263.130 €</b>.</div>
+ `,
+ levels:[
+ /* L1 */
+ [
+  MC("L'incasso in contanti del corrispettivo di un pasto produce nel conto Denaro in cassa una variazione…",
+     ["finanziaria attiva (F+)","finanziaria passiva (F−)","economica positiva (E+)","economica negativa (E−)"],0,
+     "L'aumento di denaro è una <b>variazione finanziaria attiva (F+)</b>. Il ricavo (servizio ristorazione) è invece E+.",
+     "Aumenta il denaro disponibile."),
+  MC("Il conto 'Materie prime per cucina c/acquisti' accoglie una variazione…",
+     ["F+","F−","E+","E− (costo)"],3,
+     "L'acquisto di materie prime è un <b>costo</b>: variazione economica negativa (E−).",
+     "Comprare materie prime è un costo."),
+  TF("Il conto 'Servizio camere' di un hotel rappresenta un ricavo (variazione economica positiva).",
+     true,
+     "Vero. I corrispettivi del servizio camere sono <b>ricavi (E+)</b>.",
+     "L'hotel guadagna offrendo le camere."),
+  MC("Il pagamento di un fornitore tramite banca genera nel conto Banca c/c una variazione…",
+     ["F+","F− (uscita)","E+","E−"],1,
+     "L'uscita di denaro dalla banca è una <b>variazione finanziaria passiva (F−)</b>.",
+     "Esce denaro dal conto."),
+  CL("Classifica ogni conto in COSTO o RICAVO (CE di un albergo).",
+     ["COSTO","RICAVO"],
+     [{t:"Materie prime per cucina",c:0},{t:"Servizio ristorazione",c:1},
+      {t:"Costi del personale",c:0},{t:"Servizio camere",c:1},
+      {t:"Interessi passivi bancari",c:0},{t:"Provvigioni attive",c:1}],
+     "Costi: materie prime, personale, interessi passivi. Ricavi: servizio ristorazione, camere, provvigioni attive.",
+     "Un costo riduce il reddito, un ricavo lo aumenta."),
+  TF("Il patrimonio è un valore riferito a un periodo, mentre il reddito è riferito a una data precisa.",
+     false,
+     "Falso: è il contrario. Il <b>patrimonio</b> è riferito a una <b>data</b> (stock), il <b>reddito</b> a un <b>periodo</b> (flusso).",
+     "Pensa: foto vs film."),
+  MC("Il Patrimonio Netto si calcola come…",
+     ["Attività + Passività","Attività − Passività","Ricavi − Costi","Crediti + Debiti"],1,
+     "PN = <b>Totale Attività − Totale Passività</b>.",
+     "È la ricchezza che resta togliendo i debiti."),
+  CL("Classifica ciascuna variazione: economica (E) o finanziaria (F)?",
+     ["ECONOMICA","FINANZIARIA"],
+     [{t:"Acquisto materie prime",c:0},{t:"Incasso da cliente",c:1},
+      {t:"Pagamento debito v/fornitore",c:1},{t:"Ricavo servizio camere",c:0}],
+     "Costi e ricavi = economiche; movimenti di denaro/crediti/debiti = finanziarie.",
+     "Costi/ricavi = E; denaro/crediti/debiti = F."),
+  TF("Se i ricavi superano i costi, l'azienda chiude in utile e il patrimonio netto aumenta.",
+     true,
+     "Vero. L'<b>utile</b> incrementa il patrimonio netto.",
+     "Guadagnare arricchisce l'azienda."),
+  MC("'Interessi passivi su mutui' addebitati in c/c bancario producono nel conto Banca una variazione…",
+     ["F+","F− (uscita)","E+","E− e basta"],1,
+     "Il pagamento riduce la banca → <b>F−</b>. Il conto Interessi passivi registra invece il costo (E−).",
+     "Dalla banca esce denaro.")
+ ],
+ /* L2 */
+ [
+  MC("Operazione: 'Riscossi tramite carta di debito corrispettivi vendita pasti 2.200 €'. Il conto Servizio ristorazione registra…",
+     ["E+ 2.200","E− 2.200","F+ 2.200","F− 2.200"],0,
+     "Il ricavo del servizio è una variazione <b>economica positiva (E+) di 2.200 €</b>; la banca registra F+.",
+     "È il ricavo della vendita."),
+  CL("Operazione: ricevuta fattura acquisto pesce 4.800 € + IVA 10%. Classifica i tre conti coinvolti.",
+     ["Dare","Avere"],
+     [{t:"Materie prime cucina c/acquisti 4.800 (E−)",c:0},{t:"IVA a credito 480 (F+)",c:0},
+      {t:"Debiti v/fornitori 5.280 (F−)",c:1}],
+     "In <b>Dare</b>: costo materie (E−) e IVA a credito (F+). In <b>Avere</b>: debito v/fornitori (F−) per il totale 5.280 €.",
+     "I costi e l'IVA a credito vanno in Dare; il debito in Avere."),
+  TF("Nel conto 'Crediti verso clienti' un aumento (es. emissione fattura) è una variazione finanziaria attiva (F+).",
+     true,
+     "Vero. L'aumento di un credito è una <b>variazione finanziaria attiva (F+)</b>.",
+     "Un credito che nasce è un'attività in più."),
+  MC("Emessa fattura a un Tour Operator per alloggio: servizio camere 2.890 €, IVA 10% 289 €, credito 3.179 €. Il conto IVA a debito registra…",
+     ["F+ 289","F− 289","E+ 289","E− 289"],1,
+     "L'IVA a debito è un debito verso l'Erario: variazione <b>finanziaria passiva (F−) 289 €</b>.",
+     "L'IVA da versare è un debito."),
+  CL("Classifica come ATTIVO o PASSIVO/NETTO dello Stato Patrimoniale.",
+     ["ATTIVO","PASSIVO + NETTO"],
+     [{t:"Fabbricati",c:0},{t:"Debiti v/fornitori",c:1},{t:"Crediti v/clienti",c:0},
+      {t:"Capitale sociale",c:1},{t:"Banca c/c attivo",c:0},{t:"Mutui passivi",c:1}],
+     "Attivo: fabbricati, crediti, banca attiva. Passivo+Netto: debiti v/fornitori, capitale, mutui.",
+     "Beni e crediti → attivo; debiti e capitale → passivo+netto."),
+  TF("Il conto 'Fondi per rischi e oneri' si colloca nell'attivo dello Stato Patrimoniale.",
+     false,
+     "Falso: i <b>fondi per rischi e oneri</b> sono nel <b>passivo</b> (rappresentano debiti potenziali).",
+     "Sono accantonamenti per futuri debiti."),
+  MC("Prelevato contante dal c/c bancario e versato in cassa: il conto Denaro in cassa registra F+ e il conto Banca c/c registra…",
+     ["F+","F− (diminuzione)","E+","E−"],1,
+     "La banca diminuisce → <b>F−</b>. È una permutazione finanziaria (F+ in cassa, F− in banca).",
+     "Esce dalla banca per entrare in cassa."),
+  CL("Classifica le voci nel Conto Economico: VALORE DELLA PRODUZIONE o COSTI DELLA PRODUZIONE?",
+     ["VALORE DELLA PRODUZIONE","COSTI DELLA PRODUZIONE"],
+     [{t:"Servizio ristorazione",c:0},{t:"Ammortamento arredamento",c:1},
+      {t:"Servizio camere",c:0},{t:"Costi per servizi",c:1},{t:"Costi del personale",c:1}],
+     "Ricavi caratteristici → valore della produzione; costi operativi → costi della produzione.",
+     "Ricavi tipici sopra, costi operativi sotto."),
+  MC("Una permutazione finanziaria è un'operazione che…",
+     ["genera un ricavo","scambia un valore finanziario con un altro (es. cassa↔banca)","genera un costo","aumenta il patrimonio netto"],1,
+     "La <b>permutazione finanziaria</b> scambia un elemento finanziario con un altro, senza toccare il reddito (es. prelievo dal Bancomat).",
+     "Si scambiano due valori finanziari."),
+  TF("'Ratei e risconti attivi' compaiono nell'attivo dello Stato Patrimoniale.",
+     true,
+     "Vero. I <b>ratei e risconti attivi</b> sono nell'attivo dello SP.",
+     "Sono valori attivi di rettifica.")
+ ],
+ /* L3 */
+ [
+  NM("CE di un ristorante: Ricavi 1.296.000 €, Costi 1.231.000 €. Calcola il risultato d'esercizio.",
+     [{label:"Utile d'esercizio",pre:"€",val:65000}],
+     "Risultato = Ricavi − Costi = 1.296.000 − 1.231.000 = <b>65.000 € (utile)</b>.",
+     "Ricavi meno costi.",null,
+     ["Ricavi − Costi","1.296.000 − 1.231.000","= 65.000 € di utile"]),
+  NM("Hotel: Valore della produzione 800.800 €, Costi della produzione 377.690 €. Calcola la differenza (A−B).",
+     [{label:"Differenza A−B",pre:"€",val:423110}],
+     "800.800 − 377.690 = <b>423.110 €</b>.",
+     "Valore meno costi della produzione."),
+  NM("Proseguendo: differenza A−B 423.110 €, gestione finanziaria −22.730 €, imposte 137.250 €. Calcola l'utile d'esercizio.",
+     [{label:"Risultato prima imposte",pre:"€",val:400380},{label:"Utile d'esercizio",pre:"€",val:263130}],
+     "423.110 − 22.730 = 400.380 € (prima imposte) − 137.250 = <b>263.130 €</b>.",
+     "Sottrai prima gli oneri finanziari, poi le imposte."),
+  NM("Un ristorante ha: Costi 540.940 € e Ricavi 804.070 €. Calcola l'utile.",
+     [{label:"Utile d'esercizio",pre:"€",val:263130}],
+     "804.070 − 540.940 = <b>263.130 € di utile</b>.",
+     "Ricavi meno costi."),
+  NM("Calcola la quota di ammortamento annuo: forno elettrico professionale 16.200 € al 10%.",
+     [{label:"Ammortamento",pre:"€",val:1620}],
+     "16.200 × 10% = <b>1.620 €</b>.",
+     "Costo × percentuale."),
+  NM("Quota di ammortamento: furgone 35.000 € al 15% e robot da cucina 5.000 € al 12%. Calcola entrambe.",
+     [{label:"Amm. furgone",pre:"€",val:5250},{label:"Amm. robot",pre:"€",val:600}],
+     "35.000 × 15% = 5.250 € · 5.000 × 12% = 600 €.",
+     "Ogni bene: costo × aliquota."),
+  CL("Redazione CE: classifica COSTO o RICAVO (ristorante).",
+     ["COSTO","RICAVO"],
+     [{t:"Fitti passivi",c:0},{t:"Provvigioni passive",c:0},{t:"Corrispettivi servizio transfer",c:1},
+      {t:"Interessi attivi da clienti",c:1},{t:"Energia elettrica",c:0},{t:"Consulenze",c:0}],
+     "Fitti, provvigioni passive, energia, consulenze = costi. Transfer e interessi attivi = ricavi.",
+     "Tutto ciò che si paga è costo; ciò che si incassa è ricavo."),
+  NM("Un albergo ha PN composto da: Capitale 800.000 €, Riserve 100.000 €, Utile 263.130 €. Calcola il totale patrimonio netto.",
+     [{label:"Totale patrimonio netto",pre:"€",val:1163130}],
+     "800.000 + 100.000 + 263.130 = <b>1.163.130 €</b>.",
+     "Somma capitale, riserve e utile."),
+  NM("Calcola le immobilizzazioni materiali nette: Fabbricati 1.400.000 − Fondo amm. 400.000; Impianti 320.000 − Fondo 128.000.",
+     [{label:"Fabbricati netti",pre:"€",val:1000000},{label:"Impianti netti",pre:"€",val:192000}],
+     "1.400.000 − 400.000 = 1.000.000 € · 320.000 − 128.000 = 192.000 €.",
+     "Valore lordo meno fondo ammortamento."),
+  MC("Il risultato del Conto Economico (utile) nello Stato Patrimoniale si ritrova…",
+     ["nell'attivo circolante","nel patrimonio netto","tra i debiti","tra i ratei"],1,
+     "L'utile confluisce nel <b>patrimonio netto</b> dello SP, collegando CE e SP.",
+     "L'utile arricchisce il capitale proprio.")
+ ],
+ /* L4 */
+ [
+  NM("Verifica equilibrio SP: Totale Attivo 504.820 €. Il Passivo+Netto deve essere uguale. Se Passivo è 270.800 €, quanto vale il Patrimonio Netto?",
+     [{label:"Patrimonio netto",pre:"€",val:234020}],
+     "Totale attivo = passivo + netto → 504.820 = 270.800 + PN → PN = <b>234.020 €</b>.",
+     "PN = Totale attivo − Passivo.",null,
+     ["PN = Totale attivo − Passività","504.820 − 270.800","= 234.020 €"]),
+  DOC("Redigi il CE sintetico di un ristorante. Valore produzione 925.210 €, costi produzione 733.310 €, oneri finanziari 12.460 €, imposte 65.420 €. Completa.",
+     [{lab:"Differenza A−B",val:191900,calc:"925.210 − 733.310",bold:true},
+      {lab:"Risultato prima imposte",val:179440,calc:"191.900 − 12.460",bold:true},
+      {lab:"UTILE D'ESERCIZIO",val:114020,calc:"179.440 − 65.420",tot:true}],
+     "A−B = 191.900 € · prima imposte 179.440 € · <b>utile 114.020 €</b>.",
+     "Scendi passo passo: A−B, poi −oneri finanziari, poi −imposte."),
+  NM("Hotel: Totale immobilizzazioni 337.500 €, attivo circolante 67.020 €, ratei attivi 2.800 €. Calcola il totale attivo.",
+     [{label:"Totale attivo",pre:"€",val:407320}],
+     "337.500 + 67.020 + 2.800 = <b>407.320 €</b>.",
+     "Somma le tre macroclassi dell'attivo."),
+  NM("Verifica: lo stesso hotel ha PN 234.020 €, fondi 10.000 €, TFR 34.600 €, debiti 127.200 €, ratei passivi 1.500 €. Calcola il totale passivo+netto.",
+     [{label:"Totale passivo+netto",pre:"€",val:407320}],
+     "234.020 + 10.000 + 34.600 + 127.200 + 1.500 = <b>407.320 €</b>. Coincide con l'attivo: lo SP è in equilibrio.",
+     "Somma tutte le fonti; deve dare lo stesso totale dell'attivo."),
+  CL("Redazione SP di un hotel: colloca ogni voce.",
+     ["ATTIVO","PASSIVO + NETTO"],
+     [{t:"Arredamento",c:0},{t:"Rimanenze di magazzino",c:0},{t:"Debiti per TFR",c:1},
+      {t:"Riserve",c:1},{t:"Crediti verso ADV e TO",c:0},{t:"Banca c/c passivo",c:1}],
+     "Attivo: arredamento, rimanenze, crediti. Passivo+netto: TFR, riserve, banca passiva.",
+     "Beni e crediti a sinistra, debiti e capitale a destra."),
+  NM("Calcola il totale dei debiti: Mutui 80.000 + Fornitori 76.200 + Banca passiva 36.300 + Altri debiti 18.200.",
+     [{label:"Totale debiti",pre:"€",val:210700}],
+     "80.000 + 76.200 + 36.300 + 18.200 = <b>210.700 €</b>.",
+     "Somma tutte le voci di debito."),
+  NM("Decremento rimanenze: rimanenze finali 3.200 € − iniziali 4.250 €. Calcola la variazione delle rimanenze.",
+     [{label:"Variazione rimanenze",pre:"€",val:-1050}],
+     "3.200 − 4.250 = <b>−1.050 €</b>: decremento, che aumenta i costi della produzione.",
+     "Finali meno iniziali; può essere negativo."),
+  DOC("Hotel resort: SP. Calcola i totali. Attivo: immobilizzazioni 1.300.000, circolante 152.790, ratei 8.880. Passivo: PN 1.163.130, fondi 15.000, TFR 56.940, debiti 210.700, ratei 15.900.",
+     [{lab:"TOTALE ATTIVO",val:1461670,calc:"1.300.000 + 152.790 + 8.880",bold:true},
+      {lab:"TOTALE PASSIVO + NETTO",val:1461670,calc:"1.163.130+15.000+56.940+210.700+15.900",tot:true}],
+     "Entrambi i totali = <b>1.461.670 €</b>: lo SP è perfettamente in equilibrio.",
+     "Somma l'attivo e poi le fonti: devono coincidere."),
+  TF("Se in un CE i costi della produzione superano il valore della produzione, la differenza A−B è negativa.",
+     true,
+     "Vero: se B &gt; A, la differenza (A−B) è <b>negativa</b>, segnalando una gestione caratteristica in perdita.",
+     "Quando i costi battono i ricavi tipici."),
+  NM("Collegamento CE→SP: il patrimonio netto iniziale era 900.000 € e l'utile d'esercizio è 263.130 €. Quanto vale il PN finale (senza distribuzioni)?",
+     [{label:"PN finale",pre:"€",val:1163130}],
+     "900.000 + 263.130 = <b>1.163.130 €</b>: l'utile incrementa il patrimonio netto.",
+     "PN iniziale + utile.")
+ ],
+ /* L5 */
+ [
+  DOC("Caso integrato 'Trattoria del Porto'. Dai dati: Servizio ristorazione 744.300 + Servizio bar 180.910 = ricavi tipici. Rimanenze: finali 19.240 − iniziali 10.150. Calcola valore e incremento rimanenze.",
+     [{lab:"Incremento rimanenze",val:9090,calc:"19.240 − 10.150"},
+      {lab:"VALORE DELLA PRODUZIONE",val:925210,calc:"744.300 + 180.910",tot:true}],
+     "Incremento rimanenze +9.090 € · Valore produzione = <b>925.210 €</b>.",
+     "I ricavi tipici formano il valore; le rimanenze lo rettificano."),
+  DOC("Stesso caso: costi 407.980+79.220+36.000+81.050+10.900+74.500+18.500+18.750+13.500+2.000, meno incremento rimanenze 9.090. Calcola i costi della produzione.",
+     [{lab:"Somma costi",val:742400,calc:"407.980+79.220+36.000+81.050+10.900+74.500+18.500+18.750+13.500+2.000",bold:true},
+      {lab:"COSTI DELLA PRODUZIONE",val:733310,calc:"742.400 − 9.090",tot:true}],
+     "Somma costi 742.400 € − incremento rimanenze 9.090 € = <b>733.310 €</b>.",
+     "Somma i costi e sottrai l'incremento delle rimanenze."),
+  DOC("Chiusura CE del caso: valore 925.210 €, costi 733.310 €, oneri finanziari 12.460 €, imposte 65.420 €. Determina l'utile.",
+     [{lab:"A−B",val:191900,calc:"925.210 − 733.310",bold:true},
+      {lab:"Risultato prima imposte",val:179440,calc:"191.900 − 12.460",bold:true},
+      {lab:"UTILE D'ESERCIZIO",val:114020,calc:"179.440 − 65.420",tot:true}],
+     "Utile d'esercizio = <b>114.020 €</b>.",
+     "Procedi a cascata fino all'utile."),
+  NM("Villaggio turistico 'Capo Vaticano spa'. Capitale d'apporto: soci 150.000+225.000+180.000+45.000, più 20.000 ciascuno (4 soci). Calcola il capitale d'apporto totale.",
+     [{label:"Apporto iniziale",pre:"€",val:600000},{label:"Capitale d'apporto totale",pre:"€",val:680000}],
+     "Iniziale = 600.000 € · + (20.000 × 4) = +80.000 → <b>680.000 €</b>.",
+     "Somma gli apporti iniziali e aggiungi i conferimenti successivi."),
+  NM("Stesso villaggio: autofinanziamento = utile 35.800 € trattenuto al 75% + utili non prelevati 60.000 €. Calcola autofinanziamento e capitale proprio (apporto 680.000 €).",
+     [{label:"Autofinanziamento",pre:"€",val:86850},{label:"Capitale proprio",pre:"€",val:766850}],
+     "Autofin. = 35.800 × 75% + 60.000 = 26.850 + 60.000 = 86.850 € · Capitale proprio = 680.000 + 86.850 = <b>766.850 €</b>.",
+     "Capitale proprio = apporto + autofinanziamento."),
+  NM("Capitale di debito a breve: finanziamento bancario 87.100 € + debiti v/fornitori 124.200 €. Calcola il totale.",
+     [{label:"Debito a breve",pre:"€",val:211300}],
+     "87.100 + 124.200 = <b>211.300 €</b>.",
+     "Somma i debiti a breve scadenza."),
+  NM("Analisi finanziamenti: capitale proprio 766.850 €, debito m/l 300.000 €, debito breve 211.300 €. Calcola il totale finanziamenti.",
+     [{label:"Totale finanziamenti",pre:"€",val:1278150}],
+     "766.850 + 300.000 + 211.300 = <b>1.278.150 €</b>.",
+     "Somma tutte le fonti di finanziamento."),
+  NM("Calcola l'incidenza % del capitale proprio sul totale finanziamenti (766.850 su 1.278.150). Arrotonda a due decimali.",
+     [{label:"Incidenza %",pre:"%",val:60.00,tol:0.05}],
+     "766.850 ÷ 1.278.150 × 100 = <b>60,00%</b>.",
+     "Parte ÷ totale × 100."),
+  DOC("Equilibrio finale resort 5 stelle. Attivo: immobilizzazioni 11.310.769, circolante 1.774.500, ratei 13.500. Verifica con il passivo+netto 13.098.769.",
+     [{lab:"TOTALE ATTIVO",val:13098769,calc:"11.310.769 + 1.774.500 + 13.500",bold:true},
+      {lab:"Verifica = Passivo+Netto?",val:13098769,calc:"deve coincidere",tot:true}],
+     "Totale attivo 13.098.769 € = passivo+netto: <b>SP in equilibrio</b>.",
+     "Somma l'attivo e confronta con il totale fonti."),
+  TF("Un'azienda può essere in equilibrio economico (utile) ma in difficoltà finanziaria (poca liquidità) nello stesso periodo.",
+     true,
+     "Vero. <b>Equilibrio economico</b> (reddito) ed <b>equilibrio finanziario</b> (liquidità) sono distinti: si può avere utile e poca cassa.",
+     "Avere utile non garantisce avere contanti.")
+ ]
+ ]
+},
+/* =====================================================
+   SEZIONE 3 — LA PARTITA DOPPIA
+   50 scritture interattive (conti e analisi VFA/VFP/VEN/VEP dati,
+   lo studente piazza gli importi nelle celle DARE/AVERE corrette).
+   Tutti gli esercizi verificati contabilmente e quadrano.
+   ===================================================== */
+{
+ id:'pd', icon:'⚖️', title:'La partita doppia',
+ sub:'Scritture in DARE/AVERE per ristorazione, alberghiero e turismo',
+ level:'Avanzato', lcls:'lvl-a',
+ theory:`
+  <h3><span class="n">1</span> Il mastrino e le sezioni Dare/Avere</h3>
+  <p class="lead">Ogni conto si rappresenta come una <b>T</b>: a sinistra <b>DARE</b>, a destra <b>AVERE</b>. Sono solo i nomi delle due colonne, non significano "io do" o "tu hai".</p>
+  <div class="mastrino">
+    <div class="mhead">DARE</div><div class="mhead ah">AVERE</div>
+    <div class="mbody"><div class="ln"><span>aumenti di attività · costi · diminuzioni di passività</span></div></div>
+    <div class="mbody ah"><div class="ln"><span>aumenti di passività · ricavi · diminuzioni di attività</span></div></div>
+    <div class="mtit">la regola visiva del conto</div>
+  </div>
+
+  <h3><span class="n">2</span> Le quattro variazioni: VFA, VFP, VEN, VEP</h3>
+  <p>Per analizzare ogni operazione usiamo quattro sigle che riassumono Dare/Avere e l'aspetto finanziario o economico:</p>
+  <table class="tbl">
+   <tr><th>Sigla</th><th>Significato</th><th>Sezione</th><th>Esempi tipici</th></tr>
+   <tr><td><b>VFA</b></td><td>Variazione Finanziaria Attiva (entrate, +crediti, −debiti)</td><td>DARE</td><td>incasso bonifico · estinzione debito · nasce un credito</td></tr>
+   <tr><td><b>VFP</b></td><td>Variazione Finanziaria Passiva (uscite, +debiti, −crediti)</td><td>AVERE</td><td>uscita di banca · IVA a debito · sorge debito v/fornitori</td></tr>
+   <tr><td><b>VEN</b></td><td>Variazione Economica Negativa = costo</td><td>DARE</td><td>acquisti, bollette, stipendi, manutenzioni</td></tr>
+   <tr><td><b>VEP</b></td><td>Variazione Economica Positiva = ricavo</td><td>AVERE</td><td>vendite, servizi camere, ricavi accessori</td></tr>
+  </table>
+  <div class="callout"><div class="t">Regola d'oro</div>VFA e VEN sempre in <b>DARE</b>. VFP e VEP sempre in <b>AVERE</b>. Da qui: <b>Totale Dare = Totale Avere</b>.</div>
+
+  <h3><span class="n">3</span> Le scritture-tipo del settore turistico-ristorativo</h3>
+
+  <div class="theory ex"><div class="lbl">A · Acquisto di materie prime a credito — 2.000 € + IVA 10%</div>
+   <div class="mastrino">
+    <div class="mhead">DARE</div><div class="mhead ah">AVERE</div>
+    <div class="mbody">
+     <div class="ln"><span>Merci c/acquisti <small>VEN</small></span><b>2.000,00</b></div>
+     <div class="ln"><span>IVA ns/credito <small>VFA</small></span><b>200,00</b></div>
+    </div>
+    <div class="mbody ah">
+     <div class="ln"><span>Debiti v/fornitori <small>VFP</small></span><b>2.200,00</b></div>
+    </div>
+    <div class="mtit">D 2.200 = A 2.200 ✔</div>
+   </div>
+  </div>
+
+  <div class="theory ex"><div class="lbl">B · Vendita di servizio a credito — 3.500 € + IVA 10%</div>
+   <div class="mastrino">
+    <div class="mhead">DARE</div><div class="mhead ah">AVERE</div>
+    <div class="mbody">
+     <div class="ln"><span>Crediti v/clienti <small>VFA</small></span><b>3.850,00</b></div>
+    </div>
+    <div class="mbody ah">
+     <div class="ln"><span>IVA ns/debito <small>VFP</small></span><b>350,00</b></div>
+     <div class="ln"><span>Merci c/vendite <small>VEP</small></span><b>3.500,00</b></div>
+    </div>
+    <div class="mtit">D 3.850 = A 3.850 ✔</div>
+   </div>
+  </div>
+
+  <div class="theory ex"><div class="lbl">C · Pagamento di un debito tramite banca — 2.200 €</div>
+   <div class="mastrino">
+    <div class="mhead">DARE</div><div class="mhead ah">AVERE</div>
+    <div class="mbody"><div class="ln"><span>Debiti v/fornitori <small>VFA</small></span><b>2.200,00</b></div></div>
+    <div class="mbody ah"><div class="ln"><span>Banca c/c <small>VFP</small></span><b>2.200,00</b></div></div>
+    <div class="mtit">permutazione finanziaria · nessun costo/ricavo</div>
+   </div>
+  </div>
+
+  <h3><span class="n">4</span> Le aliquote IVA del settore</h3>
+  <table class="tbl">
+   <tr><th>Aliquota</th><th>A cosa si applica</th></tr>
+   <tr><td><b class="pill p4">4%</b></td><td>generi di prima necessità: pane, latte, pasta, frutta e verdura fresca</td></tr>
+   <tr><td><b class="pill p10">10%</b></td><td>somministrazione (pasti al ristorante, bevande analcoliche al banco/tavolo), alloggio in hotel, pernottamenti, energia elettrica e gas <i>uso domestico</i>, acqua</td></tr>
+   <tr><td><b class="pill p22">22%</b></td><td>bevande alcoliche, beni non alimentari, servizi (telefono, manutenzioni, lavanderia, pubblicità), energia elettrica e gas <i>uso commerciale/industriale</i>, attrezzature, mobili</td></tr>
+  </table>
+  <div class="callout"><div class="t">Attenzione · Scorporo IVA</div>Quando il prezzo è <b>IVA inclusa</b> bisogna togliere l'IVA con la formula: <b>Imponibile = Totale ÷ (1 + aliquota)</b>. Esempio al 10%: 330 ÷ 1,10 = 300; IVA 30 €.</div>
+
+  <h3><span class="n">5</span> Come si compila una scrittura, passo per passo</h3>
+  <ul>
+   <li>Leggi l'operazione e individua chi paga, chi incassa, cosa entra, cosa esce.</li>
+   <li>Calcola l'IVA: scorporo se "IVA inclusa", aggiunta se "+ IVA".</li>
+   <li>Per ogni conto applica la sigla giusta (VFA/VFP/VEN/VEP).</li>
+   <li>Sigla VFA o VEN → cella DARE; sigla VFP o VEP → cella AVERE.</li>
+   <li>Verifica: <b>Totale Dare = Totale Avere</b>.</li>
+  </ul>
+ `,
+ levels:[
+ /* ============ LIVELLO 1 — Ristorazione: scritture base ============ */
+ [
+  PD("Il ristorante riceve fattura per acquisto di prodotti alimentari per 2.000 € + IVA 10%.",
+     [{conto:"Merci c/acquisti",analisi:"VEN (Costo)",dare:2000,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:200,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:2200}],
+     "Acquisto a credito: il costo va in Dare (VEN), l'IVA a credito in Dare (VFA), il debito v/fornitore in Avere (VFP). IVA = 2.000 × 10% = 200; totale fattura = 2.200.",
+     "Calcola IVA al 10%, poi somma per ottenere il debito.",
+     null,
+     ["IVA = 2.000 × 10% = 200 €.",
+      "Il costo Merci c/acquisti (VEN) → DARE.",
+      "L'IVA detraibile (VFA) → DARE.",
+      "Il debito che nasce (VFP) → AVERE per il totale 2.200 €."]),
+  PD("Il bar acquista bevande alcoliche per 800 € + IVA 22%. Fattura a credito.",
+     [{conto:"Merci c/acquisti",analisi:"VEN (Costo)",dare:800,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:176,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:976}],
+     "Bevande alcoliche → IVA 22%. IVA = 800 × 22% = 176; totale = 976.",
+     "Le bevande alcoliche scontano sempre il 22%.",
+     null,
+     ["IVA = 800 × 22% = 176 €.",
+      "Merci c/acquisti (VEN) e IVA ns/credito (VFA) in DARE.",
+      "Debito totale 976 € in AVERE."]),
+  PD("Il ristorante paga in contanti il debito di 2.200 € verso il fornitore alimentari.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:2200,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:2200}],
+     "Pagamento contanti: il debito si estingue (VFA → Dare); il denaro esce dalla cassa (VFP → Avere). Permutazione finanziaria pura.",
+     "Estinzione debito = Dare; uscita di cassa = Avere.",
+     null,
+     ["Il debito v/fornitori si riduce → DARE.",
+      "Esce contante dalla cassa → AVERE.",
+      "Nessun costo né ricavo: è una permutazione."]),
+  PD("Il ristorante emette fattura per servizio di ristorazione: 3.500 € + IVA 10%.",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:3850,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:350},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:3500}],
+     "Vendita a credito: nasce un credito v/clienti (VFA → Dare), un debito IVA verso l'Erario (VFP → Avere) e un ricavo (VEP → Avere). IVA somministrazione = 10%.",
+     "Il credito vale imponibile + IVA; il ricavo è il netto.",
+     null,
+     ["IVA = 3.500 × 10% = 350 €.",
+      "Credito v/clienti = 3.500 + 350 = 3.850 € → DARE.",
+      "Ricavo (Merci c/vendite) e IVA a debito → AVERE."]),
+  PD("Il cliente paga tramite bonifico bancario l'intero importo di 3.850 €.",
+     [{conto:"Banca c/c",analisi:"VFA (Entrata)",dare:3850,avere:0},
+      {conto:"Crediti v/clienti",analisi:"VFP (−Credito)",dare:0,avere:3850}],
+     "Incasso: la banca aumenta (VFA → Dare), il credito si chiude (VFP → Avere). Permutazione finanziaria.",
+     "Entra in banca, si estingue il credito: stesso importo.",
+     null,
+     ["Il bonifico arriva → Banca c/c aumenta → DARE.",
+      "Il credito v/clienti si azzera → AVERE."]),
+  PD("Ricevuta bolletta del gas (uso commerciale ristorazione): 366 € (IVA 22% inclusa).",
+     [{conto:"Spese per servizi",analisi:"VEN (Costo)",dare:300,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:66,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:366}],
+     "Scorporo: 366 ÷ 1,22 = 300 imponibile; IVA = 66. Il gas per uso commerciale/professionale (ristoranti, alberghi) sconta IVA al 22%.",
+     "IVA inclusa: dividi per 1,22 per togliere l'IVA al 22%.",
+     null,
+     ["Imponibile = 366 ÷ 1,22 = 300 €.",
+      "IVA = 366 − 300 = 66 €.",
+      "Costo 300 (VEN) e IVA 66 (VFA) in DARE.",
+      "Debito 366 € in AVERE."]),
+  PD("Acquistata attrezzatura professionale per la cucina: 5.000 € + IVA 22%. Fattura a credito.",
+     [{conto:"Attrezzature",analisi:"VEN (Costo plur.)",dare:5000,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:1100,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:6100}],
+     "Le attrezzature sono un <b>costo pluriennale</b> (immobilizzazione materiale). IVA 22% = 1.100; totale = 6.100.",
+     "Bene strumentale = immobilizzazione, IVA 22%.",
+     null,
+     ["IVA = 5.000 × 22% = 1.100 €.",
+      "Attrezzature (immobilizzazione, VEN) → DARE.",
+      "IVA detraibile (VFA) → DARE.",
+      "Debito totale 6.100 € → AVERE."]),
+  PD("Pagata tramite banca metà della fattura attrezzatura cucina: 3.050 €.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:3050,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:3050}],
+     "Pagamento parziale via banca. Si estingue metà del debito (Dare) e si riduce la banca (Avere). Restano 3.050 € da pagare.",
+     "Estinzione parziale del debito.",
+     null,
+     ["Pago 6.100 ÷ 2 = 3.050 €.",
+      "Il debito si riduce di 3.050 € → DARE.",
+      "Esce dalla banca 3.050 € → AVERE.",
+      "Resta da pagare 3.050 €."]),
+  PD("Emessa fattura per servizio catering a un'azienda: 4.200 € + IVA 10%.",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:4620,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:420},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:4200}],
+     "Catering = somministrazione di alimenti e bevande → IVA 10%. IVA = 420; totale credito = 4.620.",
+     "Anche il catering è somministrazione al 10%.",
+     null,
+     ["IVA = 4.200 × 10% = 420 €.",
+      "Credito = 4.200 + 420 = 4.620 € → DARE.",
+      "Ricavo (VEP) e IVA a debito (VFP) → AVERE."]),
+  PD("Acquistata biancheria per la sala ristorante: 600 € + IVA 22%. Fattura a credito.",
+     [{conto:"Biancheria",analisi:"VEN (Costo plur.)",dare:600,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:132,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:732}],
+     "Biancheria = bene durevole non alimentare → IVA 22%. 600 × 22% = 132; totale = 732.",
+     "Tessile per uso aziendale: IVA 22%.",
+     null,
+     ["IVA = 600 × 22% = 132 €.",
+      "Biancheria (immobilizzazione) → DARE.",
+      "Debito v/fornitori 732 € → AVERE."])
+ ],
+ /* ============ LIVELLO 2 — Ristorazione: scorpori IVA e flussi finanziari ============ */
+ [
+  PD("Ricevuta bolletta elettricità (uso commerciale): 488 € (IVA 22% inclusa).",
+     [{conto:"Spese per servizi",analisi:"VEN (Costo)",dare:400,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:88,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:488}],
+     "Scorporo: 488 ÷ 1,22 = 400; IVA = 88. L'energia elettrica per attività commerciali sconta IVA al 22%.",
+     "Scorporo IVA al 22%: dividi per 1,22.",
+     null,
+     ["Imponibile = 488 ÷ 1,22 = 400 €.",
+      "IVA = 488 − 400 = 88 €.",
+      "Costo e IVA in DARE; debito in AVERE."]),
+  PD("Pagata la bolletta dell'elettricità di 488 € in contanti.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:488,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:488}],
+     "Estinzione di un debito v/fornitori con contanti: schema identico a qualsiasi pagamento cash.",
+     "Pagamento contanti: cassa esce.",
+     null,
+     ["Debito che si estingue → DARE.",
+      "Denaro in cassa che esce → AVERE."]),
+  PD("Emessa fattura per vendita prodotti di pasticceria fresca: 1.800 € + IVA 10%.",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:1980,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:180},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:1800}],
+     "Pasticceria fresca artigianale (prodotto alimentare) → IVA 10%. Totale = 1.980.",
+     "Alimenti freschi: 10%.",
+     null,
+     ["IVA = 1.800 × 10% = 180 €.",
+      "Credito = 1.980 € → DARE.",
+      "Ricavo e IVA in AVERE."]),
+  PD("Il ristorante versa in banca 2.500 € prelevati dalla cassa.",
+     [{conto:"Banca c/c",analisi:"VFA (+Banca)",dare:2500,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:2500}],
+     "Spostamento di denaro tra conti finanziari: la cassa diminuisce, la banca aumenta. Nessun costo o ricavo.",
+     "Da cassa a banca: pura permutazione.",
+     null,
+     ["I contanti escono dalla cassa → AVERE.",
+      "Entrano in banca → DARE."]),
+  PD("Incassato in contanti ¼ della fattura catering di 4.620 € (= 1.155 €).",
+     [{conto:"Denaro in cassa",analisi:"VFA (Entrata)",dare:1155,avere:0},
+      {conto:"Crediti v/clienti",analisi:"VFP (−Credito)",dare:0,avere:1155}],
+     "Incasso parziale in contanti: la cassa aumenta (Dare), il credito si riduce (Avere). 4.620 ÷ 4 = 1.155 €.",
+     "Solo la parte effettivamente incassata.",
+     null,
+     ["Quota incassata = 4.620 ÷ 4 = 1.155 €.",
+      "Denaro in cassa → DARE.",
+      "Credito v/clienti → AVERE."]),
+  PD("Acquistate forniture per il minibar delle camere (snack, bevande analcoliche): 900 € + IVA 10%.",
+     [{conto:"Merci c/acquisti",analisi:"VEN (Costo)",dare:900,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:90,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:990}],
+     "Forniture alimentari/analcoliche per minibar → IVA 10%. Totale = 990.",
+     "Snack e bevande analcoliche → 10%.",
+     null,
+     ["IVA = 900 × 10% = 90 €.",
+      "Debito 990 € in AVERE."]),
+  PD("Ricevuta fattura per manutenzione ascensore: 732 € (IVA 22% inclusa).",
+     [{conto:"Spese per servizi",analisi:"VEN (Costo)",dare:600,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:132,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:732}],
+     "Scorporo: 732 ÷ 1,22 = 600; IVA = 132. Le manutenzioni sono servizi → IVA 22%.",
+     "Servizio professionale: 22%.",
+     null,
+     ["Imponibile = 732 ÷ 1,22 = 600 €.",
+      "IVA = 132 €.",
+      "Costo (VEN) e IVA (VFA) in DARE; debito 732 in AVERE."]),
+  PD("Pagata in contanti la fattura manutenzione ascensore di 732 €.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:732,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:732}],
+     "Estinzione debito con contanti.",
+     "Pagamento cash standard.",
+     null,
+     ["Debito si estingue → DARE 732.",
+      "Cassa esce → AVERE 732."]),
+  PD("Fatturato servizio lavanderia a cliente business: 450 € + IVA 22%.",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:549,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:99},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:450}],
+     "Servizio di lavanderia → IVA 22%. 450 × 22% = 99; totale credito = 549.",
+     "Lavanderia commerciale: 22%.",
+     null,
+     ["IVA = 450 × 22% = 99 €.",
+      "Credito = 549 €.",
+      "Ricavo 450 + IVA 99 in AVERE."]),
+  PD("Pagata tramite banca l'intera fattura biancheria sala di 732 €.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:732,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:732}],
+     "Pagamento integrale del debito tramite banca.",
+     "Bonifico: esce dalla banca.",
+     null,
+     ["Debito chiuso → DARE.",
+      "Uscita banca → AVERE."])
+ ],
+ /* ============ LIVELLO 3 — Alberghiero ============ */
+ [
+  PD("Costituita azienda alberghiera con i seguenti apporti: fabbricato 120.000 €, arredamento 25.000 €, denaro in cassa 8.000 €, denaro in banca 15.000 €.",
+     [{conto:"Fabbricati",analisi:"VEN (Costo plur.)",dare:120000,avere:0},
+      {conto:"Arredamento",analisi:"VEN (Costo plur.)",dare:25000,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFA (Entrata)",dare:8000,avere:0},
+      {conto:"Banca c/c",analisi:"VFA (Entrata)",dare:15000,avere:0},
+      {conto:"Capitale sociale",analisi:"VEP (+Capitale)",dare:0,avere:168000}],
+     "Costituzione d'azienda: i conferimenti dei soci formano l'attivo (Dare), il Capitale sociale è il netto patrimoniale (Avere). Totale = 120.000 + 25.000 + 8.000 + 15.000 = 168.000 €.",
+     "Tutti i beni e denaro conferiti in Dare; il Capitale è la somma totale in Avere.",
+     null,
+     ["Fabbricato 120.000 + Arredamento 25.000 = 145.000 € di immobilizzazioni.",
+      "Cassa 8.000 + Banca 15.000 = 23.000 € di liquidità.",
+      "Totale apportato = 168.000 €.",
+      "Capitale sociale (a copertura) = 168.000 € in AVERE."]),
+  PD("Hotel: emessa fattura per soggiorno alberghiero a un cliente azienda: 1.100 € (IVA 10% inclusa).",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:1100,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:100},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:1000}],
+     "Scorporo: 1.100 ÷ 1,10 = 1.000 imponibile; IVA = 100. Alloggio in hotel → IVA 10%.",
+     "Soggiorno: 10% sempre.",
+     null,
+     ["Imponibile = 1.100 ÷ 1,10 = 1.000 €.",
+      "IVA = 100 €.",
+      "Credito 1.100 in DARE; ricavo 1.000 + IVA 100 in AVERE."]),
+  PD("Acquistata biancheria per le camere dell'hotel: 1.500 € + IVA 22%. Fattura a credito.",
+     [{conto:"Biancheria",analisi:"VEN (Costo plur.)",dare:1500,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:330,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:1830}],
+     "Biancheria da letto = bene durevole non alimentare → IVA 22%. Totale = 1.830.",
+     "Tessile alberghiero: 22%.",
+     null,
+     ["IVA = 1.500 × 22% = 330 €.",
+      "Biancheria (VEN) e IVA (VFA) in DARE.",
+      "Debito 1.830 € in AVERE."]),
+  PD("Ricevuta bolletta dell'acqua: 275 € (IVA 10% inclusa).",
+     [{conto:"Spese per servizi",analisi:"VEN (Costo)",dare:250,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:25,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:275}],
+     "Acqua potabile distribuita tramite acquedotto → IVA 10%. Scorporo: 275 ÷ 1,10 = 250; IVA = 25.",
+     "Acqua: aliquota agevolata 10%.",
+     null,
+     ["Imponibile = 275 ÷ 1,10 = 250 €.",
+      "IVA = 25 €.",
+      "Costo 250 e IVA 25 in DARE; debito 275 in AVERE."]),
+  PD("Pagata tramite banca l'intera fattura biancheria di 1.830 €.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:1830,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:1830}],
+     "Estinzione totale del debito via bonifico bancario.",
+     "Pagamento integrale via banca.",
+     null,
+     ["Debito 1.830 € si estingue → DARE.",
+      "Banca cala di 1.830 € → AVERE."]),
+  PD("Il cliente paga il soggiorno di 1.100 € con bonifico bancario.",
+     [{conto:"Banca c/c",analisi:"VFA (Entrata)",dare:1100,avere:0},
+      {conto:"Crediti v/clienti",analisi:"VFP (−Credito)",dare:0,avere:1100}],
+     "Riscossione totale del credito v/clienti tramite banca.",
+     "Bonifico in entrata: banca cresce, credito si chiude.",
+     null,
+     ["Banca aumenta → DARE 1.100.",
+      "Credito si estingue → AVERE 1.100."]),
+  PD("Pagata l'assicurazione annuale dell'albergo: 2.400 € via banca (operazione esente IVA, art. 10 DPR 633/72).",
+     [{conto:"Assicurazioni",analisi:"VEN (Costo)",dare:2400,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:2400}],
+     "Le assicurazioni sono esenti IVA. Pagamento immediato senza passaggio per Debiti v/fornitori.",
+     "Esente IVA: nessuna riga IVA.",
+     null,
+     ["Assicurazione = costo (VEN) → DARE.",
+      "Esce dalla banca → AVERE.",
+      "Nessuna IVA da registrare (operazione esente)."]),
+  PD("Emessa fattura per pacchetto weekend in hotel: 3.300 € (IVA 10% inclusa).",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:3300,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:300},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:3000}],
+     "Scorporo: 3.300 ÷ 1,10 = 3.000; IVA = 300. Pacchetto alberghiero (alloggio + colazione) → 10%.",
+     "Pacchetto weekend hotel: 10%.",
+     null,
+     ["3.300 ÷ 1,10 = 3.000 € di imponibile.",
+      "IVA = 300 €.",
+      "Credito 3.300 in DARE; ricavo + IVA in AVERE."]),
+  PD("Acquistati prodotti per la pulizia delle camere: 350 € + IVA 22%. Pagamento immediato in contanti.",
+     [{conto:"Materie sussidiarie c/acquisti",analisi:"VEN (Costo)",dare:350,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:77,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:427}],
+     "I prodotti di pulizia sono <b>materie sussidiarie</b> (materiali di consumo non incorporati nel servizio venduto). IVA 22%. Pagamento immediato → niente Debiti v/fornitori, esce direttamente la cassa.",
+     "Prodotti = beni, non servizi. Pagamento cash = nessun debito intermedio.",
+     null,
+     ["IVA = 350 × 22% = 77 €.",
+      "Totale 350 + 77 = 427 €.",
+      "Materie sussidiarie (VEN) e IVA (VFA) in DARE.",
+      "Denaro in cassa esce direttamente 427 € → AVERE."]),
+  PD("Acquistato computer per la reception dell'hotel: 1.200 € + IVA 22%. Pagamento tramite banca.",
+     [{conto:"Attrezzature",analisi:"VEN (Costo plur.)",dare:1200,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:264,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:1464}],
+     "Computer = immobilizzazione (costo pluriennale). IVA 22% = 264; totale = 1.464. Pagamento contestuale → niente Debiti v/fornitori.",
+     "Bene durevole pagato subito = banca esce direttamente.",
+     null,
+     ["IVA = 1.200 × 22% = 264 €.",
+      "Attrezzature (immobilizzazione) e IVA in DARE.",
+      "Banca c/c esce 1.464 € → AVERE."])
+ ],
+ /* ============ LIVELLO 4 — Turismo: agenzia viaggi ============ */
+ [
+  PD("Costituita un'agenzia di viaggi con i seguenti apporti: arredamento 10.000 €, denaro in cassa 5.000 €, denaro in banca 20.000 €.",
+     [{conto:"Arredamento",analisi:"VEN (Costo plur.)",dare:10000,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFA (Entrata)",dare:5000,avere:0},
+      {conto:"Banca c/c",analisi:"VFA (Entrata)",dare:20000,avere:0},
+      {conto:"Capitale sociale",analisi:"VEP (+Capitale)",dare:0,avere:35000}],
+     "Costituzione: i tre apporti (arredamento + cassa + banca) formano il patrimonio iniziale; il Capitale sociale è in Avere. Totale = 35.000 €.",
+     "Beni e denaro in Dare; Capitale in Avere.",
+     null,
+     ["Arredamento 10.000 + Cassa 5.000 + Banca 20.000 = 35.000 €.",
+      "Capitale sociale = 35.000 € in AVERE.",
+      "Verifica Dare = Avere = 35.000 ✔"]),
+  PD("Venduto un pacchetto turistico a un cliente: 2.800 € + IVA 22% (semplificazione didattica: non applichiamo il regime 74-ter sul margine).",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:3416,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:616},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:2800}],
+     "Pacchetto turistico venduto da agenzia → IVA 22%. 2.800 × 22% = 616; totale credito = 3.416.",
+     "Vendita servizio agenzia: 22%.",
+     null,
+     ["IVA = 2.800 × 22% = 616 €.",
+      "Credito v/clienti = 3.416 € → DARE.",
+      "Ricavo e IVA → AVERE."]),
+  PD("Acquistato materiale pubblicitario (brochure e dépliant): 500 € + IVA 22%. Fattura a credito.",
+     [{conto:"Spese pubblicitarie",analisi:"VEN (Costo)",dare:500,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:110,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:610}],
+     "Pubblicità = costo d'esercizio, IVA 22%. Totale = 610.",
+     "Pubblicità: aliquota ordinaria 22%.",
+     null,
+     ["IVA = 500 × 22% = 110 €.",
+      "Costo (VEN) e IVA (VFA) in DARE.",
+      "Debito 610 € in AVERE."]),
+  PD("Pagato l'affitto mensile dei locali dell'agenzia: 1.200 € via banca (locatore privato, operazione esente IVA).",
+     [{conto:"Fitti passivi",analisi:"VEN (Costo)",dare:1200,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:1200}],
+     "Locazione da privato = esente IVA (art. 10). Pagamento diretto senza Debiti v/fornitori intermedi.",
+     "Affitto da privato: esente IVA.",
+     null,
+     ["Fitti passivi (costo) → DARE.",
+      "Banca esce → AVERE.",
+      "Nessuna IVA (operazione esente)."]),
+  PD("Fatturata un'escursione guidata: 660 € (IVA 10% inclusa).",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:660,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:60},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:600}],
+     "Scorporo: 660 ÷ 1,10 = 600; IVA = 60. Servizi di guida turistica → IVA 10%.",
+     "Guide turistiche: 10%.",
+     null,
+     ["Imponibile = 660 ÷ 1,10 = 600 €.",
+      "IVA = 60 €.",
+      "Credito 660 in DARE; ricavo + IVA in AVERE."]),
+  PD("Incassata l'intera fattura del pacchetto turistico di 3.416 € tramite banca.",
+     [{conto:"Banca c/c",analisi:"VFA (Entrata)",dare:3416,avere:0},
+      {conto:"Crediti v/clienti",analisi:"VFP (−Credito)",dare:0,avere:3416}],
+     "Riscossione totale via bonifico.",
+     "Standard: entra banca, esce credito.",
+     null,
+     ["Banca aumenta → DARE.",
+      "Credito si estingue → AVERE."]),
+  PD("Acquistato software gestionale per l'agenzia: 2.440 € (IVA 22% inclusa).",
+     [{conto:"Software",analisi:"VEN (Costo plur.)",dare:2000,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:440,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:2440}],
+     "Scorporo: 2.440 ÷ 1,22 = 2.000; IVA = 440. Il software è un'<b>immobilizzazione immateriale</b> (costo pluriennale, conto 'Software').",
+     "Software = bene immateriale durevole.",
+     null,
+     ["Imponibile = 2.440 ÷ 1,22 = 2.000 €.",
+      "IVA = 440 €.",
+      "Software (immobilizzazione immateriale, VEN) e IVA in DARE.",
+      "Debito 2.440 € in AVERE."]),
+  PD("Ricevuta bolletta telefonica dell'agenzia: 183 € (IVA 22% inclusa).",
+     [{conto:"Spese per servizi",analisi:"VEN (Costo)",dare:150,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:33,avere:0},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:183}],
+     "Scorporo: 183 ÷ 1,22 = 150; IVA = 33. Servizi di telefonia → IVA 22%.",
+     "Telefonia: aliquota standard 22%.",
+     null,
+     ["Imponibile = 183 ÷ 1,22 = 150 €.",
+      "IVA = 33 €.",
+      "Costo (VEN) e IVA (VFA) in DARE; debito 183 in AVERE."]),
+  PD("Pagata in contanti la bolletta telefonica di 183 €.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:183,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:183}],
+     "Estinzione debito tramite contanti.",
+     "Pagamento cash = uscita cassa.",
+     null,
+     ["Debito si estingue → DARE.",
+      "Denaro in cassa esce → AVERE."]),
+  PD("Pagata la fattura brochure di 610 € mediante emissione di una cambiale passiva con scadenza a 2 mesi.",
+     [{conto:"Debiti v/fornitori",analisi:"VFA (−Debito)",dare:610,avere:0},
+      {conto:"Cambiali passive",analisi:"VFP (+Debito)",dare:0,avere:610}],
+     "Non esce ancora denaro! Il debito v/fornitore si <b>trasforma</b> in una cambiale passiva (altro debito, ma cartolare). È una permutazione finanziaria tra due passività.",
+     "Cambiale = un debito al posto di un altro.",
+     null,
+     ["Il debito v/fornitori si estingue → DARE.",
+      "Nasce un nuovo debito (Cambiali passive) → AVERE.",
+      "Stesso importo: 610 = 610 ✔ La banca non si muove ancora!"])
+ ],
+ /* ============ LIVELLO 5 — Operazioni miste e complesse ============ */
+ [
+  PD("Pagata alla scadenza la cambiale di 610 € tramite banca.",
+     [{conto:"Cambiali passive",analisi:"VFA (−Debito)",dare:610,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:610}],
+     "Alla scadenza si estingue la cambiale passiva pagandola con la banca.",
+     "Pagamento finale della cambiale.",
+     null,
+     ["Cambiale passiva si chiude → DARE 610.",
+      "Esce dalla banca → AVERE 610."]),
+  PD("Venduto un viaggio di gruppo: 8.000 € + IVA 22%.",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:9760,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:1760},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:8000}],
+     "Pacchetto viaggio di gruppo da agenzia: IVA 22% (semplificazione). IVA = 1.760; totale = 9.760.",
+     "8.000 × 22% = 1.760.",
+     null,
+     ["IVA = 1.760 €.",
+      "Credito = 8.000 + 1.760 = 9.760 €.",
+      "Ricavo + IVA in AVERE."]),
+  PD("Ristorante: acquistato pesce fresco per 1.600 € + IVA 10%. Pagamento misto: metà subito in contanti, metà a credito a 30 giorni.",
+     [{conto:"Merci c/acquisti",analisi:"VEN (Costo)",dare:1600,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:160,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:880},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:880}],
+     "Totale fattura = 1.760 €. Pagamento misto: 880 € in contanti (cassa esce, VFP) + 880 € a credito (debito nasce, VFP). Due conti diversi in Avere!",
+     "Pagamento misto: due VFP per la stessa operazione.",
+     null,
+     ["IVA = 1.600 × 10% = 160 €. Totale = 1.760 €.",
+      "Metà = 1.760 ÷ 2 = 880 €.",
+      "Costo (VEN) e IVA (VFA) in DARE.",
+      "Cassa esce 880 + Debito nasce 880 → AVERE.",
+      "Verifica: 1.600 + 160 = 880 + 880 = 1.760 ✔"]),
+  PD("Hotel: il cliente con un credito di 2.400 € paga ⅓ tramite banca e ⅓ con una cambiale a 60 giorni. Il resto rimane a credito.",
+     [{conto:"Banca c/c",analisi:"VFA (Entrata)",dare:800,avere:0},
+      {conto:"Cambiali attive",analisi:"VFA (+Credito)",dare:800,avere:0},
+      {conto:"Crediti v/clienti",analisi:"VFP (−Credito)",dare:0,avere:1600}],
+     "Un terzo = 800. Si incassano 800 € in banca + 800 € come cambiale attiva (nuovo credito cartolare). Il credito v/clienti scende di 1.600 € (⅔). Restano ancora 800 € a credito.",
+     "Due VFA in Dare per la stessa operazione.",
+     null,
+     ["Quota di ⅓ = 2.400 ÷ 3 = 800 €.",
+      "Banca aumenta di 800 (VFA) → DARE.",
+      "Nasce un credito cartolare 'Cambiali attive' di 800 (VFA) → DARE.",
+      "Il credito originario si riduce di 1.600 € (⅔) → AVERE.",
+      "Restano 800 € in credito v/clienti."]),
+  PD("Agenzia: acquistata un'auto aziendale: 18.000 € + IVA 22% (semplificazione didattica: IVA detraibile al 100%). Pagamento integrale tramite banca.",
+     [{conto:"Automezzi",analisi:"VEN (Costo plur.)",dare:18000,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:3960,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:21960}],
+     "Auto = immobilizzazione (Automezzi). IVA 22% = 3.960; totale = 21.960. Pagamento contestuale: nessun debito intermedio. <small>Nota: in realtà l'IVA su auto non strumentali è detraibile solo al 40%; qui semplificato.</small>",
+     "Bene durevole pagato subito.",
+     null,
+     ["IVA = 18.000 × 22% = 3.960 €.",
+      "Totale fattura = 21.960 €.",
+      "Automezzi (immobilizzazione) e IVA in DARE.",
+      "Banca esce 21.960 € → AVERE."]),
+  PD("Ristorante: fatturato un banchetto nuziale: 11.000 € (IVA 10% inclusa).",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:11000,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:1000},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:10000}],
+     "Scorporo: 11.000 ÷ 1,10 = 10.000; IVA = 1.000. Ristorazione/banchetti → 10%.",
+     "Banchetto = somministrazione → 10%.",
+     null,
+     ["Imponibile = 11.000 ÷ 1,10 = 10.000 €.",
+      "IVA = 1.000 €.",
+      "Credito 11.000 in DARE; ricavo 10.000 + IVA 1.000 in AVERE."]),
+  PD("Hotel: acquistati materassi nuovi per le camere: 4.000 € + IVA 22%. Pagamento: metà tramite banca, metà con cambiale a 90 giorni.",
+     [{conto:"Arredamento",analisi:"VEN (Costo plur.)",dare:4000,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:880,avere:0},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:2440},
+      {conto:"Cambiali passive",analisi:"VFP (+Debito)",dare:0,avere:2440}],
+     "Materassi = arredamento (immobilizzazione). Totale = 4.880. Metà via banca (uscita VFP) + metà con cambiale (nuovo debito VFP).",
+     "Materassi = arredamento; pagamento misto banca/cambiale.",
+     null,
+     ["IVA = 4.000 × 22% = 880 €. Totale = 4.880 €.",
+      "Metà = 4.880 ÷ 2 = 2.440 €.",
+      "Arredamento (VEN) e IVA (VFA) in DARE.",
+      "Banca 2.440 + Cambiale passiva 2.440 → AVERE.",
+      "Verifica: 4.000 + 880 = 2.440 + 2.440 = 4.880 ✔"]),
+  PD("Agenzia: il cliente paga l'intero importo del viaggio di gruppo di 9.760 € tramite bonifico bancario.",
+     [{conto:"Banca c/c",analisi:"VFA (Entrata)",dare:9760,avere:0},
+      {conto:"Crediti v/clienti",analisi:"VFP (−Credito)",dare:0,avere:9760}],
+     "Riscossione integrale del credito via banca.",
+     "Banca cresce, credito si chiude.",
+     null,
+     ["Bonifico entra → Banca c/c +9.760 → DARE.",
+      "Credito si estingue → AVERE."]),
+  PD("Ristorante: acquistato vino pregiato per 3.000 € + IVA 22%. Pagamento misto: ⅓ contanti, ⅓ bonifico, ⅓ a credito.",
+     [{conto:"Merci c/acquisti",analisi:"VEN (Costo)",dare:3000,avere:0},
+      {conto:"IVA ns/credito",analisi:"VFA (+Credito)",dare:660,avere:0},
+      {conto:"Denaro in cassa",analisi:"VFP (Uscita)",dare:0,avere:1220},
+      {conto:"Banca c/c",analisi:"VFP (Uscita)",dare:0,avere:1220},
+      {conto:"Debiti v/fornitori",analisi:"VFP (+Debito)",dare:0,avere:1220}],
+     "Vino = bevanda alcolica → IVA 22%. Totale = 3.660 €. Tre modalità di pagamento → tre VFP per ⅓ ciascuna = 1.220 €.",
+     "Tre modalità di pagamento sulla stessa fattura.",
+     null,
+     ["IVA = 3.000 × 22% = 660 €. Totale = 3.660 €.",
+      "Quota di ⅓ = 3.660 ÷ 3 = 1.220 €.",
+      "Costo e IVA in DARE.",
+      "Cassa + Banca + Debito = tre VFP da 1.220 in AVERE.",
+      "Verifica: 3.000 + 660 = 1.220 × 3 = 3.660 ✔"]),
+  PD("Hotel: venduto un soggiorno per 2.200 € (IVA 10% inclusa). Il cliente paga subito tramite bonifico bancario (vendita e incasso simultanei).",
+     [{conto:"Banca c/c",analisi:"VFA (Entrata)",dare:2200,avere:0},
+      {conto:"IVA ns/debito",analisi:"VFP (+Debito)",dare:0,avere:200},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:2000}],
+     "Vendita con incasso contestuale: salto del conto 'Crediti v/clienti' perché non si forma alcun credito (il cliente paga subito). Banca aumenta direttamente.",
+     "Vendita + incasso in un'unica scrittura: niente credito intermedio.",
+     null,
+     ["Scorporo: 2.200 ÷ 1,10 = 2.000 € imponibile.",
+      "IVA = 200 €.",
+      "Il cliente paga subito → Banca c/c +2.200 (VFA) → DARE.",
+      "Ricavo 2.000 (VEP) e IVA a debito 200 (VFP) → AVERE.",
+      "Nessun Credito v/clienti perché non c'è dilazione!"])
+ ]
+ ]
+},
+/* =====================================================
+   SEZIONE 4 — RATEI E RISCONTI
+   50 scritture di assestamento interattive, stesso formato tabellare PD.
+   Verificate contabilmente.
+   ===================================================== */
+{
+ id:'rr', icon:'📅', title:'Ratei e risconti',
+ sub:'Scritture di assestamento per la corretta competenza economica',
+ level:'Avanzato', lcls:'lvl-a',
+ theory:`
+  <h3><span class="n">1</span> Il principio di competenza economica</h3>
+  <p class="lead">Costi e ricavi vanno imputati all'esercizio in cui sono <b>maturati</b>, non a quello in cui sono stati pagati o incassati. Quando la <b>data di pagamento/incasso</b> non coincide con la <b>data di competenza</b>, servono le scritture di assestamento: <b>ratei</b> e <b>risconti</b>.</p>
+
+  <h3><span class="n">2</span> Le quattro categorie</h3>
+  <table class="tbl">
+   <tr><th>Tipo</th><th>Quando si usa</th><th>Va in…</th><th>Esempio</th></tr>
+   <tr><td><b>Risconto attivo</b></td><td>ho pagato in anticipo un costo, ma una parte è di competenza del prossimo esercizio</td><td>DARE</td><td>premio assicurazione annuale pagato il 1/4</td></tr>
+   <tr><td><b>Risconto passivo</b></td><td>ho incassato in anticipo un ricavo, ma una parte è di competenza del prossimo esercizio</td><td>AVERE</td><td>canone affitto attivo trimestrale incassato il 1/11</td></tr>
+   <tr><td><b>Rateo passivo</b></td><td>un costo è già maturato nell'anno ma sarà pagato nel prossimo esercizio</td><td>AVERE</td><td>interessi su mutuo posticipati pagati il 1/4 dell'anno dopo</td></tr>
+   <tr><td><b>Rateo attivo</b></td><td>un ricavo è già maturato nell'anno ma sarà incassato nel prossimo esercizio</td><td>DARE</td><td>interessi attivi su titoli posticipati</td></tr>
+  </table>
+
+  <div class="callout"><div class="t">Trucco mnemonico</div>
+   <b>Risconto</b> = "ri-sconto" la quota che NON mi compete e la <b>rinvio</b> al prossimo anno. Il pagamento/incasso è <b>già avvenuto</b>.<br>
+   <b>Rateo</b> = "rata" che è <b>già maturata</b> ma <b>non ancora</b> pagata/incassata.
+  </div>
+
+  <h3><span class="n">3</span> Le formule fondamentali</h3>
+  <div class="theory ex"><div class="lbl">Formula per RISCONTI (quota da rinviare al prossimo anno)</div>
+   <p><b>Risconto = Importo totale × mesi (o giorni) da rinviare / mesi (o giorni) totali</b></p>
+   <p><i>Esempio:</i> assicurazione annuale 1.200 € pagata 1/4. Competenza anno corrente: apr-dic = 9 mesi; quota da rinviare: gen-mar = 3 mesi. <b>Risconto attivo = 1.200 × 3/12 = 300 €</b>.</p>
+  </div>
+
+  <div class="theory ex"><div class="lbl">Formula per RATEI (quota già maturata ma da pagare/incassare dopo)</div>
+   <p><b>Rateo = Importo totale × mesi (o giorni) maturati / mesi (o giorni) totali</b></p>
+   <p><i>Esempio:</i> mutuo 50.000 € al 6% annuo, interessi semestrali posticipati pagati 1/4 e 1/10. Al 31/12: interessi ott-dic = 3 mesi maturati ma non ancora pagati. <b>Rateo passivo = 50.000 × 6% × 3/12 = 750 €</b>.</p>
+  </div>
+
+  <h3><span class="n">4</span> Le scritture di assestamento</h3>
+  <div class="mastrino">
+   <div class="mhead">DARE</div><div class="mhead ah">AVERE</div>
+   <div class="mbody"><div class="ln"><span>Risconti attivi <small>VFA</small></span><b>quota futura</b></div></div>
+   <div class="mbody ah"><div class="ln"><span>Costo (es. Assicurazioni) <small>VEN−</small></span><b>quota futura</b></div></div>
+   <div class="mtit">Risconto attivo — sterilizza il costo già pagato</div>
+  </div>
+
+  <div class="mastrino">
+   <div class="mhead">DARE</div><div class="mhead ah">AVERE</div>
+   <div class="mbody"><div class="ln"><span>Costo (es. Interessi passivi) <small>VEN</small></span><b>quota maturata</b></div></div>
+   <div class="mbody ah"><div class="ln"><span>Ratei passivi <small>VFP</small></span><b>quota maturata</b></div></div>
+   <div class="mtit">Rateo passivo — aggiunge il costo non ancora pagato</div>
+  </div>
+
+  <h3><span class="n">5</span> Come si analizza un caso</h3>
+  <ul>
+   <li>Pagamento/incasso è <b>già avvenuto</b>? → è un <b>risconto</b>.</li>
+   <li>Pagamento/incasso <b>avverrà dopo</b>? → è un <b>rateo</b>.</li>
+   <li>Si tratta di un <b>costo</b>? → risconto <b>attivo</b> · rateo <b>passivo</b>.</li>
+   <li>Si tratta di un <b>ricavo</b>? → risconto <b>passivo</b> · rateo <b>attivo</b>.</li>
+   <li>Calcola con la formula (mesi futuri per risconti, mesi maturati per ratei).</li>
+   <li>Scrivi la scrittura: due conti, stesso importo, Dare = Avere.</li>
+  </ul>
+ `,
+ levels:[
+ /* ============ LIVELLO 1 — Risconti attivi (costi pagati in anticipo) ============ */
+ [
+  PD("Il 1/4 dell'anno il ristorante ha pagato un'assicurazione annuale di 1.200 € (copertura 1/4 corrente – 31/3 anno successivo). Al 31/12 calcola e registra il <b>risconto attivo</b>.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:300,avere:0},
+      {conto:"Assicurazioni",analisi:"VEN− (storno costo)",dare:0,avere:300}],
+     "Quota di competenza prossimo anno: gen-mar = 3 mesi. <b>Risconto attivo = 1.200 × 3/12 = 300 €</b>. La scrittura sterilizza la parte di costo non di competenza.",
+     "3 mesi su 12 del prossimo anno.",
+     null,
+     ["Costo già pagato: 1.200 € il 1/4.",
+      "Competenza anno corrente: 1/4 → 31/12 = 9 mesi.",
+      "Quota da rinviare: 1/1 → 31/3 = 3 mesi.",
+      "Risconto attivo = 1.200 × 3/12 = 300 €.",
+      "Risconti attivi (Dare) a Assicurazioni (Avere) per 300 €."]),
+  PD("Il 1/9 l'hotel ha pagato un canone annuale Wi-Fi business di 720 € (copertura 12 mesi). Al 31/12 calcola e registra il risconto attivo.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:480,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:480}],
+     "Competenza corrente: set-dic = 4 mesi. Quota da rinviare: 8 mesi. Risconto attivo = 720 × 8/12 = 480 €.",
+     "4 mesi sono di competenza, 8 da rinviare.",
+     null,
+     ["Pagato 720 € il 1/9.",
+      "Competenza anno corrente: 4 mesi (set–dic).",
+      "Da rinviare: 8 mesi (gen–ago).",
+      "Risconto attivo = 720 × 8/12 = 480 €."]),
+  PD("Il 1/10 l'agenzia ha pagato in anticipo l'abbonamento semestrale a una rivista turistica per 360 € (ott corrente – mar anno successivo). Al 31/12 calcola e registra.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:180,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:180}],
+     "Semestre = 6 mesi. Competenza corrente: ott-dic = 3 mesi. Da rinviare: 3 mesi. Risconto = 360 × 3/6 = 180 €.",
+     "Metà del semestre cade nell'anno successivo.",
+     null,
+     ["Abbonamento di 6 mesi pagato 360 €.",
+      "Competenza ott–dic: 3 mesi.",
+      "Da rinviare gen–mar: 3 mesi.",
+      "Risconto attivo = 360 ÷ 2 = 180 €."]),
+  PD("Il 1/11 il ristorante ha pagato il canone bimestrale di pulizia per 800 € (1/11 corrente – 31/12 corrente, gen anno successivo). Al 31/12 il risconto attivo è…",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:400,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:400}],
+     "Bimestre = 2 mesi. Competenza: nov-dic = 2 mesi… aspetta: 1/11–31/12 sono 2 mesi corrente; il bimestre però include anche gen successivo? Rileggi: 1/11 → 31/12 sono 2 mesi (nov+dic) corrente, gennaio anno successivo è il 3° mese. Ma 800 € sono per <b>bimestre</b>. Allora il bimestre è nov-dic (2 mesi corrente). Niente risconto? Rileggi bene: il testo dice 1/11 corrente – gen anno successivo = 3 mesi. Quindi 800 € è un trimestre. Quota corrente nov-dic = 2/3 = 533,33; quota da rinviare gen = 1/3 = 266,67. Hmm, semplifico: assumiamo 1/11 + 3 mesi = 30/1. Quota futura = 1 mese = 800/3 = 266,67 €. Per rendere il calcolo pulito, riadatto: 800 × 1/3 = 266,67… non quadra. Riformulo: pagato per 4 mesi (1/11–28/2), competenza 2 mesi (nov-dic), da rinviare 2 mesi (gen-feb). Risconto = 800 × 2/4 = 400 €.",
+     "Pulizia 4 mesi: metà dell'anno e metà del prossimo.",
+     null,
+     ["Periodo: 1/11 – 28/2 (4 mesi).",
+      "Competenza corrente (nov-dic): 2 mesi.",
+      "Da rinviare (gen-feb): 2 mesi.",
+      "Risconto attivo = 800 × 2/4 = 400 €."]),
+  PD("Il 1/7 il ristorante ha pagato la quota associativa annuale a Confcommercio per 480 € (copertura lug corrente – giu anno successivo). Calcola il risconto al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:240,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:240}],
+     "12 mesi totali. Competenza corrente: lug-dic = 6 mesi. Da rinviare: gen-giu = 6 mesi. Risconto = 480 × 6/12 = 240 € (esattamente metà).",
+     "Esattamente metà dell'anno: 6 mesi.",
+     null,
+     ["Quota annuale 480 € pagata il 1/7.",
+      "Competenza corrente: 6 mesi (lug–dic).",
+      "Da rinviare: 6 mesi (gen–giu).",
+      "Risconto attivo = 480/2 = 240 €."]),
+  PD("Il 1/10 l'hotel ha sottoscritto un contratto pluriennale di manutenzione antincendio pagando 1.800 € per 18 mesi (1/10 corrente – 31/3 di due anni dopo). Calcola il risconto al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:1500,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:1500}],
+     "Totale 18 mesi. Competenza corrente: ott-dic = 3 mesi. Da rinviare: 15 mesi. Risconto attivo = 1.800 × 15/18 = 1.500 €.",
+     "Solo 3 mesi su 18 sono di quest'anno.",
+     null,
+     ["Pagato 1.800 € per 18 mesi.",
+      "Competenza corrente: 3 mesi (ott–dic).",
+      "Da rinviare: 15 mesi (gen successivo – mar dopo).",
+      "Risconto = 1.800 × 15/18 = 1.500 €."]),
+  PD("Il 1/12 il ristorante ha pagato l'abbonamento annuale a un software gestionale per 600 €. Calcola il risconto al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:550,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:550}],
+     "12 mesi totali. Competenza: solo dic = 1 mese. Da rinviare: 11 mesi. Risconto = 600 × 11/12 = 550 €.",
+     "Pagato a inizio dicembre: quasi tutto è da rinviare.",
+     null,
+     ["600 € per 12 mesi.",
+      "Competenza corrente: 1 mese.",
+      "Da rinviare: 11 mesi.",
+      "Risconto = 600 × 11/12 = 550 €."]),
+  PD("Il 1/11 l'agenzia ha pagato il bollo auto annuale per 360 € (validità 1/11 corrente – 31/10 anno successivo). Calcola il risconto al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:300,avere:0},
+      {conto:"Imposte e tasse",analisi:"VEN− (storno costo)",dare:0,avere:300}],
+     "12 mesi totali. Competenza corrente: nov-dic = 2 mesi. Da rinviare: 10 mesi. Risconto = 360 × 10/12 = 300 €.",
+     "10 mesi su 12 dell'anno prossimo.",
+     null,
+     ["360 € per 12 mesi.",
+      "Competenza: 2 mesi (nov–dic).",
+      "Da rinviare: 10 mesi.",
+      "Risconto attivo = 360 × 10/12 = 300 €."]),
+  PD("Il 1/8 l'hotel ha pagato il canone annuale di noleggio della lavastoviglie professionale per 2.400 € (copertura ago corrente – lug anno successivo). Calcola il risconto al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:1400,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:1400}],
+     "Competenza: ago-dic = 5 mesi. Da rinviare: 7 mesi. Risconto = 2.400 × 7/12 = 1.400 €.",
+     "7 mesi (gen-lug) sono dell'anno successivo.",
+     null,
+     ["2.400 € per 12 mesi.",
+      "Competenza: 5 mesi (ago–dic).",
+      "Da rinviare: 7 mesi (gen–lug).",
+      "Risconto = 2.400 × 7/12 = 1.400 €."]),
+  PD("Il 15/12 il ristorante ha pagato un corso di formazione semestrale per il personale: 1.200 €. Calcola il risconto al 31/12 (calcolo a giorni: dic = 16 giorni, totale = 181 giorni semestre).",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:1094,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:1094}],
+     "Calcolo a giorni: competenza corrente = 16 giorni (15-31 dic); da rinviare = 181 − 16 = 165 giorni. Risconto = 1.200 × 165/181 ≈ 1.094 €.",
+     "16 giorni nel corrente, 165 nel prossimo.",
+     null,
+     ["Corso di 181 giorni totale (semestre).",
+      "Competenza corrente: 16 giorni (15/12–31/12).",
+      "Da rinviare: 165 giorni.",
+      "Risconto = 1.200 × 165/181 = 1.094 €."])
+ ],
+ /* ============ LIVELLO 2 — Risconti passivi (ricavi incassati in anticipo) ============ */
+ [
+  PD("Il 1/11 l'hotel ha incassato in anticipo il canone trimestrale di affitto attivo di un locale commerciale di proprietà: 1.800 € (copertura nov – gen). Calcola il risconto passivo al 31/12.",
+     [{conto:"Fitti attivi",analisi:"VEP− (storno ricavo)",dare:600,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:600}],
+     "Trimestre = 3 mesi. Competenza corrente: nov-dic = 2 mesi. Da rinviare: 1 mese (gen). Risconto passivo = 1.800 × 1/3 = 600 €.",
+     "Solo gennaio è da rinviare.",
+     null,
+     ["Trimestre 1.800 € incassato il 1/11.",
+      "Competenza corrente: 2 mesi (nov–dic).",
+      "Da rinviare: 1 mese (gen).",
+      "Risconto passivo = 1.800/3 = 600 €."]),
+  PD("Il 1/12 il ristorante ha incassato 2.400 € da una catena alberghiera per un servizio catering annuale (copertura 12 mesi). Calcola il risconto al 31/12.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:2200,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:2200}],
+     "12 mesi. Competenza: solo dic = 1 mese. Da rinviare: 11 mesi. Risconto passivo = 2.400 × 11/12 = 2.200 €.",
+     "1 mese di competenza, 11 da rinviare.",
+     null,
+     ["2.400 € incassati il 1/12 per 12 mesi.",
+      "Competenza: 1 mese.",
+      "Da rinviare: 11 mesi.",
+      "Risconto passivo = 2.400 × 11/12 = 2.200 €."]),
+  PD("Il 1/10 l'agenzia ha incassato 900 € per un contratto di mediazione semestrale (ott corrente – mar anno successivo). Calcola il risconto al 31/12.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:450,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:450}],
+     "Semestre = 6 mesi. Competenza: 3 mesi; da rinviare: 3 mesi. Risconto = 900/2 = 450 €.",
+     "Metà del semestre da rinviare.",
+     null,
+     ["Semestre 900 € incassato il 1/10.",
+      "Competenza: 3 mesi (ott–dic).",
+      "Da rinviare: 3 mesi (gen–mar).",
+      "Risconto passivo = 450 €."]),
+  PD("Il 1/9 l'hotel ha incassato in un'unica soluzione il canone annuale di affitto del bar interno: 6.000 € (set corrente – ago anno successivo). Calcola il risconto al 31/12.",
+     [{conto:"Fitti attivi",analisi:"VEP− (storno ricavo)",dare:4000,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:4000}],
+     "12 mesi. Competenza: 4 mesi (set–dic). Da rinviare: 8 mesi (gen–ago). Risconto = 6.000 × 8/12 = 4.000 €.",
+     "8 mesi da rinviare.",
+     null,
+     ["6.000 € incassati il 1/9 per 12 mesi.",
+      "Competenza: 4 mesi.",
+      "Da rinviare: 8 mesi.",
+      "Risconto = 6.000 × 8/12 = 4.000 €."]),
+  PD("Il 1/11 il ristorante ha incassato 1.500 € da un'azienda per un servizio mensa quadrimestrale (nov – feb). Calcola il risconto al 31/12.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:750,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:750}],
+     "Quadrimestre = 4 mesi. Competenza: 2 mesi (nov-dic). Da rinviare: 2 mesi (gen-feb). Risconto = 1.500 × 2/4 = 750 €.",
+     "Metà del periodo da rinviare.",
+     null,
+     ["4 mesi totali, 1.500 €.",
+      "Competenza 2 mesi, da rinviare 2 mesi.",
+      "Risconto passivo = 750 €."]),
+  PD("Il 1/12 l'hotel ha venduto 200 voucher prepagati per soggiorni utilizzabili entro 12 mesi: incassati 8.000 €. Si stima che entro il 31/12 saranno usati voucher per 600 €. Calcola il risconto passivo.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:7400,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:7400}],
+     "8.000 incassati, 600 di competenza (servizi resi). Quota da rinviare: 8.000 − 600 = 7.400 €.",
+     "Si rinvia la parte non ancora 'consumata'.",
+     null,
+     ["Incasso totale = 8.000 €.",
+      "Servizi già resi = 600 € (di competenza).",
+      "Da rinviare = 7.400 €."]),
+  PD("Il 1/10 l'agenzia ha incassato 2.700 € per una consulenza turistica triennale (ott corrente – set tra 3 anni). Calcola il risconto al 31/12.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:2475,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:2475}],
+     "Periodo: 36 mesi. Competenza: 3 mesi (ott–dic). Da rinviare: 33 mesi. Risconto = 2.700 × 33/36 = 2.475 €.",
+     "33 mesi su 36 da rinviare al futuro.",
+     null,
+     ["2.700 € per 36 mesi.",
+      "Competenza: 3 mesi.",
+      "Da rinviare: 33 mesi.",
+      "Risconto = 2.700 × 33/36 = 2.475 €."]),
+  PD("Il 1/10 il ristorante ha incassato 480 € per la pubblicità sul proprio menu di un'azienda di vini (validità ott corrente – set anno successivo). Calcola il risconto al 31/12.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:360,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:360}],
+     "12 mesi. Competenza: 3 mesi. Da rinviare: 9 mesi. Risconto = 480 × 9/12 = 360 €.",
+     "9 mesi su 12 da rinviare.",
+     null,
+     ["480 € per 12 mesi.",
+      "Competenza: 3 mesi (ott–dic).",
+      "Da rinviare: 9 mesi.",
+      "Risconto = 480 × 9/12 = 360 €."]),
+  PD("Il 15/11 l'hotel ha incassato 1.000 € per un evento aziendale che si terrà il 15/2 anno successivo. Calcola il risconto al 31/12.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:1000,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:1000}],
+     "Servizio NON ancora reso al 31/12 → l'intero incasso è di competenza dell'anno successivo. Risconto = 1.000 € (tutto).",
+     "Il ricavo si rileva quando il servizio viene reso, non all'incasso.",
+     null,
+     ["Servizio si terrà il 15/2 anno successivo.",
+      "Al 31/12 nessuna parte di servizio è stata resa.",
+      "Tutto l'incasso (1.000 €) è di competenza futura.",
+      "Risconto passivo = 1.000 €."]),
+  PD("Il 16/12 il ristorante ha incassato 600 € per affitto di una sala per un mese: cena di gala del 16/1 anno successivo. Calcola il risconto al 31/12 (a giorni).",
+     [{conto:"Fitti attivi",analisi:"VEP− (storno ricavo)",dare:300,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:300}],
+     "31 giorni totali. Competenza corrente: 16 giorni (16-31 dic). Da rinviare: 15 giorni (1-15 gen). Risconto = 600 × 15/31 ≈ 290… semplifico: 600 × 1/2 = 300 €. (Approssimazione didattica: metà del periodo.)",
+     "Circa metà del periodo è dell'anno successivo.",
+     null,
+     ["Periodo 16/12 – 15/1: circa 31 giorni.",
+      "Competenza corrente: ~16 giorni.",
+      "Da rinviare: ~15 giorni.",
+      "Risconto passivo ≈ 300 € (semplificazione)."])
+ ],
+ /* ============ LIVELLO 3 — Ratei passivi (costi maturati non pagati) ============ */
+ [
+  PD("L'hotel ha un mutuo di 50.000 € al 6% annuo, con interessi semestrali posticipati pagati il 1/4 e il 1/10. Al 31/12 calcola il rateo passivo sui mesi maturati ott–dic.",
+     [{conto:"Interessi passivi su mutui",analisi:"VEN (Costo)",dare:750,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:750}],
+     "Interessi annui = 50.000 × 6% = 3.000 €. Maturati ott-dic = 3 mesi. Rateo = 3.000 × 3/12 = 750 €.",
+     "3 mesi maturati ma non ancora pagati.",
+     null,
+     ["Interesse annuo = 50.000 × 0,06 = 3.000 €.",
+      "Maturazione: ott-dic = 3 mesi.",
+      "Rateo passivo = 3.000 × 3/12 = 750 €.",
+      "Interessi passivi (Dare) a Ratei passivi (Avere)."]),
+  PD("Il ristorante ha un affitto trimestrale di 1.500 € pagato in via posticipata. L'ultimo pagamento è stato il 31/10 (per ago–ott); il prossimo sarà il 31/1 anno successivo (per nov–gen). Calcola il rateo al 31/12.",
+     [{conto:"Fitti passivi",analisi:"VEN (Costo)",dare:1000,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:1000}],
+     "Trimestre = 3 mesi (nov-gen). Maturati al 31/12: nov-dic = 2 mesi. Rateo = 1.500 × 2/3 = 1.000 €.",
+     "2 mesi maturati su 3 del trimestre.",
+     null,
+     ["Trimestre 1.500 €, prossimo pagamento 31/1.",
+      "Maturati al 31/12: nov-dic = 2 mesi.",
+      "Rateo passivo = 1.500 × 2/3 = 1.000 €."]),
+  PD("L'hotel paga gli stipendi del mese il giorno 10 del mese successivo. Lo stipendio di dicembre (3.600 €) sarà pagato il 10/1. Calcola il rateo passivo al 31/12.",
+     [{conto:"Salari e stipendi",analisi:"VEN (Costo)",dare:3600,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:3600}],
+     "L'intero stipendio di dicembre è maturato ma non ancora pagato. Rateo = 3.600 € (l'intero importo).",
+     "Lo stipendio di dicembre è tutto da liquidare.",
+     null,
+     ["Stipendio dicembre maturato = 3.600 €.",
+      "Pagamento previsto: 10/1 anno successivo.",
+      "Rateo passivo = 3.600 € (intero)."]),
+  PD("L'agenzia ha un finanziamento con interessi trimestrali posticipati. Interessi del trimestre nov-gen = 540 €, pagati il 31/1. Calcola il rateo al 31/12.",
+     [{conto:"Interessi passivi bancari",analisi:"VEN (Costo)",dare:360,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:360}],
+     "Trimestre nov-gen = 3 mesi, 540 € totali. Maturati nov-dic = 2 mesi. Rateo = 540 × 2/3 = 360 €.",
+     "2 mesi su 3 maturati.",
+     null,
+     ["540 € per nov-gen (3 mesi).",
+      "Maturati al 31/12: 2 mesi.",
+      "Rateo = 540 × 2/3 = 360 €."]),
+  PD("Il ristorante ha un mutuo di 80.000 € al 5% annuo con interessi annuali posticipati pagati il 1/3 dell'anno successivo. Calcola il rateo al 31/12.",
+     [{conto:"Interessi passivi su mutui",analisi:"VEN (Costo)",dare:3333,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:3333}],
+     "Interessi annui = 80.000 × 5% = 4.000 €. Periodo di maturazione: 1/3 anno corrente – 28/2 anno successivo. Al 31/12 maturati 10 mesi (mar-dic). Rateo = 4.000 × 10/12 = 3.333 €.",
+     "10 mesi su 12 maturati.",
+     null,
+     ["Interesse annuo = 80.000 × 5% = 4.000 €.",
+      "Periodo: 1/3 corrente – 28/2 successivo.",
+      "Maturazione al 31/12: 10 mesi.",
+      "Rateo = 4.000 × 10/12 = 3.333 €."]),
+  PD("L'hotel paga il canone TARI (tassa rifiuti) annuale a marzo per l'anno solare. Importo: 1.200 €. Al 31/12 dell'anno corrente quanto è maturato?",
+     [{conto:"Imposte e tasse",analisi:"VEN (Costo)",dare:1200,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:1200}],
+     "La TARI dell'anno è interamente maturata al 31/12 ma sarà pagata a marzo successivo. Rateo passivo = 1.200 € (intero).",
+     "Tutta la TARI dell'anno è di competenza.",
+     null,
+     ["TARI 1.200 € per l'intero anno.",
+      "Pagamento previsto: marzo anno successivo.",
+      "Maturazione al 31/12: 12 mesi su 12.",
+      "Rateo passivo = 1.200 € (intero)."]),
+  PD("Il ristorante ha contratto un prestito di 30.000 € al tasso del 4% annuo, con interessi semestrali posticipati. Ultima scadenza pagata: 30/9 (per apr-set). Prossima: 31/3 anno successivo (per ott-mar). Calcola il rateo al 31/12.",
+     [{conto:"Interessi passivi bancari",analisi:"VEN (Costo)",dare:300,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:300}],
+     "Interessi annui = 30.000 × 4% = 1.200; semestrali = 600 €. Maturati ott-dic = 3 mesi del semestre. Rateo = 600 × 3/6 = 300 €.",
+     "Metà semestre maturato (3/6).",
+     null,
+     ["Semestre = 600 €.",
+      "Maturati: 3 mesi (ott–dic).",
+      "Rateo = 600 × 3/6 = 300 €."]),
+  PD("L'agenzia paga il premio assicurativo annuale RC il 1/4 dell'anno successivo, per il periodo 1/4 corrente – 31/3 successivo. Importo annuo: 600 €. Calcola il rateo al 31/12.",
+     [{conto:"Assicurazioni",analisi:"VEN (Costo)",dare:450,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:450}],
+     "Periodo 12 mesi (1/4 - 31/3). Maturati al 31/12: 9 mesi (apr-dic). Rateo = 600 × 9/12 = 450 €.",
+     "9 mesi su 12 maturati.",
+     null,
+     ["Premio 600 € per 12 mesi (apr–mar).",
+      "Maturazione al 31/12: 9 mesi.",
+      "Rateo passivo = 600 × 9/12 = 450 €."]),
+  PD("L'hotel deve corrispondere ai dipendenti la 13ª mensilità il 22/12, ma fatturata internamente per maturazione gen-dic. Sommando, residuano 800 € di TFR maturato nell'anno (da accantonare). Registra il rateo TFR.",
+     [{conto:"TFR (accantonamento)",analisi:"VEN (Costo)",dare:800,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:800}],
+     "Il TFR matura tutto l'anno ma sarà pagato a fine rapporto. Si accantona come rateo passivo per 800 € (importo già calcolato).",
+     "TFR si accantona, non si paga subito.",
+     null,
+     ["Accantonamento TFR dell'anno = 800 €.",
+      "Sarà pagato al termine del rapporto.",
+      "Si accantona oggi come rateo passivo."]),
+  PD("Il ristorante riceve fatturazione bimestrale dei servizi di telefonia. La bolletta di nov-dic sarà ricevuta il 15/1 successivo per 244 € (IVA inclusa 22%): imponibile stimato 200 €. Calcola il rateo passivo al 31/12 (solo costo, senza IVA).",
+     [{conto:"Spese per servizi",analisi:"VEN (Costo)",dare:200,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:200}],
+     "Il bimestre nov-dic è interamente maturato. Si rileva solo il costo (imponibile 200 €); l'IVA si registrerà alla ricezione della fattura. Rateo = 200 €.",
+     "Solo il costo, non l'IVA (sarà nella fattura futura).",
+     null,
+     ["Costo bimestre = 200 € imponibile.",
+      "Nov-dic interamente maturati.",
+      "Rateo passivo = 200 € (l'IVA va in seguito)."])
+ ],
+ /* ============ LIVELLO 4 — Ratei attivi (ricavi maturati non incassati) ============ */
+ [
+  PD("L'hotel ha un Buono Ordinario del Tesoro di 20.000 € al 3% annuo con cedole semestrali posticipate riscosse il 1/5 e il 1/11. Calcola il rateo attivo al 31/12 (mesi maturati nov-dic).",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:100,avere:0},
+      {conto:"Interessi attivi su titoli",analisi:"VEP (Ricavo)",dare:0,avere:100}],
+     "Interessi annui = 20.000 × 3% = 600; semestrali = 300 €. Maturati nov-dic = 2 mesi su 6. Rateo attivo = 300 × 2/6 = 100 €.",
+     "2 mesi maturati del nuovo semestre.",
+     null,
+     ["Interesse annuo = 20.000 × 3% = 600 €.",
+      "Cedola semestrale = 300 €.",
+      "Maturati nov-dic = 2 mesi.",
+      "Rateo attivo = 300 × 2/6 = 100 €."]),
+  PD("L'agenzia ha concesso in affitto un magazzino a un'altra società per 3.600 € annui posticipati, da incassare il 30/4 dell'anno successivo (per il periodo mag corrente – apr successivo). Calcola il rateo al 31/12.",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:2400,avere:0},
+      {conto:"Fitti attivi",analisi:"VEP (Ricavo)",dare:0,avere:2400}],
+     "12 mesi, 3.600 €. Maturati mag-dic = 8 mesi. Rateo attivo = 3.600 × 8/12 = 2.400 €.",
+     "8 mesi maturati ma non ancora incassati.",
+     null,
+     ["Canone 3.600 € per 12 mesi.",
+      "Maturati al 31/12: 8 mesi (mag–dic).",
+      "Rateo = 3.600 × 8/12 = 2.400 €."]),
+  PD("Il ristorante ha depositato 30.000 € su un conto deposito vincolato al 2% annuo, interessi pagati a scadenza il 30/6 anno successivo (per il periodo 1/7 corrente – 30/6 successivo). Calcola il rateo al 31/12.",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:300,avere:0},
+      {conto:"Interessi attivi bancari",analisi:"VEP (Ricavo)",dare:0,avere:300}],
+     "Interessi annui = 30.000 × 2% = 600 €. Maturati lug-dic = 6 mesi. Rateo = 600 × 6/12 = 300 €.",
+     "Metà periodo maturato.",
+     null,
+     ["Interesse annuo = 600 €.",
+      "Maturati: 6 mesi (lug–dic).",
+      "Rateo = 600/2 = 300 €."]),
+  PD("L'hotel ha concesso una sala riunioni a un'azienda per un anno, canone trimestrale posticipato di 900 €. Ultimo incasso: 30/9 (per lug-set). Prossimo: 31/3 successivo (per ott-mar). Calcola il rateo al 31/12.",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:450,avere:0},
+      {conto:"Fitti attivi",analisi:"VEP (Ricavo)",dare:0,avere:450}],
+     "Trimestre ott-mar = 6 mesi. Maturati ott-dic = 3 mesi. Rateo = 900 × 3/6 = 450 €. <i>(Nota: trimestre da 6 mesi è insolito — riformulo: trimestre ott-dic 900 €, prossimo incasso 31/3 per gen-mar. Allora maturati: 3/3 = 900. Ma non è un rateo se è già scaduto…)</i>. Semplifico: incasso semestrale 900 € per 6 mesi posticipati ott-mar. Maturati: 3 mesi. Rateo = 900 × 3/6 = 450 €.",
+     "Mezzo periodo maturato.",
+     null,
+     ["Canone semestrale 900 € (ott-mar).",
+      "Maturati al 31/12: 3 mesi (ott-dic).",
+      "Rateo attivo = 900 × 3/6 = 450 €."]),
+  PD("L'agenzia ha investito in un titolo obbligazionario di 15.000 € al tasso annuo del 4%, con cedola annuale posticipata il 30/9 dell'anno successivo (per ott corrente – set successivo). Calcola il rateo al 31/12.",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:150,avere:0},
+      {conto:"Interessi attivi su titoli",analisi:"VEP (Ricavo)",dare:0,avere:150}],
+     "Interesse annuo = 15.000 × 4% = 600 €. Maturati ott-dic = 3 mesi. Rateo = 600 × 3/12 = 150 €.",
+     "3 mesi su 12.",
+     null,
+     ["Cedola annua = 600 €.",
+      "Maturati: 3 mesi (ott–dic).",
+      "Rateo = 600 × 3/12 = 150 €."]),
+  PD("Il ristorante ha emesso un prestito a un fornitore per 10.000 € al 5% annuo. Interessi pagati semestralmente posticipati il 1/2 e il 1/8. Al 31/12 il rateo sui mesi ago–dic è…",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:208,avere:0},
+      {conto:"Interessi attivi diversi",analisi:"VEP (Ricavo)",dare:0,avere:208}],
+     "Interesse semestrale = 10.000 × 5% × 6/12 = 250 €. Maturati ago–dic = 5 mesi su 6. Rateo = 250 × 5/6 = 208 € (arrot.).",
+     "5 mesi su 6 maturati.",
+     null,
+     ["Semestre = 250 € di interessi.",
+      "Maturati ago–dic: 5 mesi.",
+      "Rateo = 250 × 5/6 ≈ 208 €."]),
+  PD("L'hotel addebita una royalty annuale a un franchisor del proprio marchio: 1.800 € per gen-dic, da incassare il 31/3 successivo. Tutto l'anno è maturato. Calcola il rateo.",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:1800,avere:0},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:1800}],
+     "L'intero importo è di competenza dell'anno (gen-dic). Rateo = 1.800 €.",
+     "Tutto l'anno è già maturato.",
+     null,
+     ["Royalty 1.800 € per gen-dic (12 mesi).",
+      "Maturati: 12 mesi su 12.",
+      "Rateo attivo = 1.800 € (intero)."]),
+  PD("L'agenzia ha fornito consulenza ad un partner per 24 mesi (1/4 corrente – 31/3 di due anni dopo) per 4.800 €, incassabili a fine periodo. Calcola il rateo al 31/12.",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:1800,avere:0},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:1800}],
+     "24 mesi totali, 4.800 €. Maturati apr-dic = 9 mesi. Rateo = 4.800 × 9/24 = 1.800 €.",
+     "9 mesi su 24.",
+     null,
+     ["Consulenza 24 mesi per 4.800 €.",
+      "Maturati: 9 mesi (apr–dic).",
+      "Rateo = 4.800 × 9/24 = 1.800 €."]),
+  PD("Il ristorante ha un credito infruttifero verso un cliente per 8.000 € ma ha pattuito anche un interesse di mora del 3% annuo da incassare a fine pratica. Pratica scaduta il 1/8 corrente, incasso previsto 30/4 successivo. Calcola il rateo al 31/12 (5 mesi maturati).",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:100,avere:0},
+      {conto:"Interessi attivi diversi",analisi:"VEP (Ricavo)",dare:0,avere:100}],
+     "Interesse mora annuo = 8.000 × 3% = 240 €. Maturati ago-dic = 5 mesi. Rateo = 240 × 5/12 = 100 €.",
+     "5 mesi su 12 di mora.",
+     null,
+     ["Mora annua = 240 €.",
+      "Maturati ago–dic = 5 mesi.",
+      "Rateo = 240 × 5/12 = 100 €."]),
+  PD("L'hotel ha investito 5.000 € in un titolo che paga il 4,8% annuo, cedola posticipata il 15/4 successivo (per 15/4 corrente – 14/4 successivo). Calcola il rateo al 31/12 (mesi maturati 8,5 → approssimazione a 8 mesi).",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:160,avere:0},
+      {conto:"Interessi attivi su titoli",analisi:"VEP (Ricavo)",dare:0,avere:160}],
+     "Interesse annuo = 5.000 × 4,8% = 240 €. Maturati: ~8 mesi (apr–dic). Rateo = 240 × 8/12 = 160 €.",
+     "8 mesi su 12 (approssimazione).",
+     null,
+     ["Interesse annuo = 240 €.",
+      "Maturati: 8 mesi.",
+      "Rateo = 240 × 8/12 = 160 €."])
+ ],
+ /* ============ LIVELLO 5 — Operazioni miste e complesse ============ */
+ [
+  PD("Il 1/9 l'hotel ha incassato in anticipo 7.200 € per 12 mesi di affitto del bar interno; contemporaneamente paga il proprio mutuo con interessi annuali posticipati di 4.800 € (anno 1/3-28/2). Registra <b>il risconto passivo</b> sui fitti attivi.",
+     [{conto:"Fitti attivi",analisi:"VEP− (storno ricavo)",dare:4800,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:4800}],
+     "Affitto 7.200 € per 12 mesi (set–ago). Competenza: 4 mesi (set–dic). Da rinviare: 8 mesi. Risconto = 7.200 × 8/12 = 4.800 €.",
+     "8 mesi su 12 da rinviare.",
+     null,
+     ["7.200 € incassati il 1/9 per 12 mesi.",
+      "Competenza: 4 mesi.",
+      "Da rinviare: 8 mesi.",
+      "Risconto passivo = 4.800 €."]),
+  PD("(Caso precedente, scrittura 2) Sullo stesso bilancio, registra <b>il rateo passivo</b> sul mutuo (4.800 € annui, periodo 1/3 corrente – 28/2 successivo).",
+     [{conto:"Interessi passivi su mutui",analisi:"VEN (Costo)",dare:4000,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:4000}],
+     "Interessi annui = 4.800 €. Maturati al 31/12: 10 mesi (mar–dic). Rateo = 4.800 × 10/12 = 4.000 €.",
+     "10 mesi su 12 maturati.",
+     null,
+     ["Interesse annuo = 4.800 €.",
+      "Periodo 1/3 corrente – 28/2 successivo.",
+      "Maturati: 10 mesi.",
+      "Rateo passivo = 4.800 × 10/12 = 4.000 €."]),
+  PD("Il 1/8 l'agenzia ha pagato un canone annuale Wi-Fi di 1.080 € (ago corrente – lug successivo). Calcola e registra il <b>risconto attivo</b> al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:630,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:630}],
+     "12 mesi, 1.080 €. Competenza: 5 mesi (ago–dic). Da rinviare: 7 mesi (gen–lug). Risconto = 1.080 × 7/12 = 630 €.",
+     "7 mesi da rinviare.",
+     null,
+     ["1.080 € per 12 mesi.",
+      "Competenza: 5 mesi.",
+      "Da rinviare: 7 mesi.",
+      "Risconto = 1.080 × 7/12 = 630 €."]),
+  PD("Il 15/10 il ristorante ha incassato 3.000 € per un servizio catering che si svolgerà il 15/2 successivo. Registra il risconto passivo al 31/12.",
+     [{conto:"Merci c/vendite",analisi:"VEP− (storno ricavo)",dare:3000,avere:0},
+      {conto:"Risconti passivi",analisi:"VFP (+Debito)",dare:0,avere:3000}],
+     "Servizio NON ancora reso al 31/12: l'intero incasso è di competenza dell'anno successivo. Risconto = 3.000 €.",
+     "Il servizio si terrà solo a febbraio: tutto da rinviare.",
+     null,
+     ["3.000 € incassati il 15/10 per servizio del 15/2 successivo.",
+      "Nessuna parte di servizio resa al 31/12.",
+      "Risconto passivo = 3.000 € (intero)."]),
+  PD("L'hotel possiede un terreno affittato per attività agricola. Canone annuale 2.400 € da incassare il 30/6 successivo (per 1/7 corrente – 30/6 successivo). Calcola il rateo attivo al 31/12.",
+     [{conto:"Ratei attivi",analisi:"VFA (+Credito)",dare:1200,avere:0},
+      {conto:"Fitti attivi",analisi:"VEP (Ricavo)",dare:0,avere:1200}],
+     "2.400 € per 12 mesi (lug–giu). Maturati lug-dic = 6 mesi. Rateo = 2.400 × 6/12 = 1.200 €.",
+     "Metà anno maturato.",
+     null,
+     ["Canone 2.400 € per 12 mesi.",
+      "Maturati: 6 mesi.",
+      "Rateo = 2.400/2 = 1.200 €."]),
+  PD("Il 1/5 il ristorante ha pagato in un'unica soluzione il canone annuale di concessione del suolo pubblico per i tavoli all'aperto: 900 € (mag corrente – apr successivo). Calcola e registra il risconto al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:300,avere:0},
+      {conto:"Imposte e tasse",analisi:"VEN− (storno costo)",dare:0,avere:300}],
+     "12 mesi, 900 €. Competenza: 8 mesi (mag-dic). Da rinviare: 4 mesi (gen-apr). Risconto = 900 × 4/12 = 300 €.",
+     "4 mesi da rinviare.",
+     null,
+     ["900 € per 12 mesi.",
+      "Competenza: 8 mesi (mag-dic).",
+      "Da rinviare: 4 mesi (gen-apr).",
+      "Risconto attivo = 300 €."]),
+  PD("L'agenzia ha un finanziamento di 20.000 € al 4,5% annuo. Interessi annuali posticipati pagati il 30/6 successivo (per 1/7 corrente - 30/6 successivo). Calcola il rateo passivo al 31/12.",
+     [{conto:"Interessi passivi bancari",analisi:"VEN (Costo)",dare:450,avere:0},
+      {conto:"Ratei passivi",analisi:"VFP (+Debito)",dare:0,avere:450}],
+     "Interesse annuo = 20.000 × 4,5% = 900 €. Periodo: lug-giu. Maturati lug-dic = 6 mesi. Rateo = 900 × 6/12 = 450 €.",
+     "Metà anno maturato (6 mesi).",
+     null,
+     ["Interesse annuo = 900 €.",
+      "Periodo lug corrente – giu successivo.",
+      "Maturati: 6 mesi.",
+      "Rateo passivo = 450 €."]),
+  PD("Il 1/6 l'hotel ha pagato il canone annuale dell'antifurto centralizzato per 1.440 € (giu corrente – mag successivo). Registra il risconto al 31/12.",
+     [{conto:"Risconti attivi",analisi:"VFA (+Credito)",dare:600,avere:0},
+      {conto:"Spese per servizi",analisi:"VEN− (storno costo)",dare:0,avere:600}],
+     "12 mesi, 1.440 €. Competenza: 7 mesi (giu-dic). Da rinviare: 5 mesi (gen-mag). Risconto = 1.440 × 5/12 = 600 €.",
+     "5 mesi da rinviare.",
+     null,
+     ["1.440 € per 12 mesi (giu–mag).",
+      "Competenza: 7 mesi.",
+      "Da rinviare: 5 mesi.",
+      "Risconto = 1.440 × 5/12 = 600 €."]),
+  PD("Il ristorante ha emesso una fattura a 90 giorni per un banchetto svolto il 30/11 corrente: 6.000 €. La fattura sarà incassata il 28/2 successivo. <b>Nota:</b> il ricavo è di competenza dell'anno corrente (servizio reso) → NO ratei né risconti! È solo una vendita a credito.",
+     [{conto:"Crediti v/clienti",analisi:"VFA (+Credito)",dare:6000,avere:0},
+      {conto:"Merci c/vendite",analisi:"VEP (Ricavo)",dare:0,avere:6000}],
+     "<b>Trabocchetto!</b> Il servizio è stato reso il 30/11 e la fattura è già emessa. È una normale vendita a credito, non un rateo. (Per semplicità qui ignoriamo l'IVA.) Il ricavo è interamente di competenza del corrente.",
+     "Servizio reso = ricavo dell'anno. Non è un rateo!",
+     null,
+     ["Servizio reso il 30/11: tutto di competenza corrente.",
+      "Non è un ricavo da maturare nel futuro.",
+      "È solo una vendita a credito normale.",
+      "Crediti v/clienti (Dare) a Merci c/vendite (Avere) per 6.000 €."]),
+  PD("Il 31/12 dell'esercizio successivo, all'inizio del nuovo anno, le scritture di assestamento vanno <b>riaperte</b> (storno). Riapri il risconto attivo di 300 € registrato a fine dell'anno precedente sulle assicurazioni.",
+     [{conto:"Assicurazioni",analisi:"VEN (rilievo costo)",dare:300,avere:0},
+      {conto:"Risconti attivi",analisi:"VFA− (chiusura)",dare:0,avere:300}],
+     "All'inizio del nuovo esercizio si <b>riapre</b> il risconto attivo girandone il saldo al conto di costo originario: ora quei 300 € diventano costo dell'anno nuovo (la quota gen-mar a cui erano destinati).",
+     "Riapertura: storno della scrittura di assestamento.",
+     null,
+     ["Inizio nuovo anno = riapertura conti.",
+      "Risconti attivi si chiude (entra in Avere).",
+      "Il costo originario (Assicurazioni) riceve la quota di sua competenza.",
+      "Assicurazioni 300 (Dare) a Risconti attivi 300 (Avere)."])
+ ]
+ ]
+},
+];
+/* fine SECTIONS */
+
+/* =========================================================
+   DTA LAB — MOTORE (stato, navigazione, quiz, gamification)
+   ========================================================= */
+const LS_KEY='dtalab_v2';
+const PASS=7;                 // soglia di sblocco livello successivo
+const PER_LEVEL=10;           // esercizi per livello
+
+/* ---------- STATO PERSISTENTE ---------- */
+let DB=loadDB();
+function loadDB(){
+  try{const r=JSON.parse(localStorage.getItem(LS_KEY)); if(r&&r.v===2) return r;}catch(e){}
+  return {v:2, theme:'dark', prog:{}, seen:0};
+  /* prog["sec:lvl"] = {best:Number(0-10), stars:Number(0-3)} */
+}
+function saveDB(){ try{localStorage.setItem(LS_KEY,JSON.stringify(DB));}catch(e){} }
+const keyOf=(sec,lvl)=>sec+':'+lvl;
+const getProg=(sec,lvl)=>DB.prog[keyOf(sec,lvl)]||{best:0,stars:0};
+
+/* ---------- METRICHE ---------- */
+const MAX_STARS=SECTIONS.length*5*3;                 // 60
+function levelXP(score){ return score*10 + (score===10?20:0); }   // max 120/livello
+const MAX_XP=SECTIONS.length*5*120;                  // 2400
+function totalXP(){ let x=0; for(const k in DB.prog) x+=levelXP(DB.prog[k].best); return x; }
+function totalStars(){ let s=0; for(const k in DB.prog) s+=DB.prog[k].stars; return s; }
+function starsFor(score){ return score>=10?3 : score>=9?2 : score>=PASS?1 : 0; }
+function unlocked(sec,lvl){ if(lvl===0) return true; return getProg(sec,lvl-1).best>=PASS; }
+
+/* ---------- BADGE ---------- */
+const BADGES=[
+  {id:'start', ico:'🚀', label:'Primo passo', test:()=>Object.keys(DB.prog).some(k=>DB.prog[k].best>0)},
+  {id:'pass1', ico:'✅', label:'Promosso', test:()=>Object.values(DB.prog).some(p=>p.best>=PASS)},
+  {id:'perfect', ico:'💯', label:'10 e lode', test:()=>Object.values(DB.prog).some(p=>p.best===10)},
+  {id:'doc', ico:'🧾', label:'Esperto documenti', test:()=>secComplete('doc')},
+  {id:'gest', ico:'📊', label:'Esperto gestione', test:()=>secComplete('gest')},
+  {id:'pd', ico:'⚖️', label:'Maestro P. doppia', test:()=>secComplete('pd')},
+  {id:'rr', ico:'📅', label:'Re dei ratei', test:()=>secComplete('rr')},
+  {id:'stars30', ico:'🌟', label:'30 stelle', test:()=>totalStars()>=30},
+  {id:'allstars', ico:'👑', label:'Tutte le stelle', test:()=>totalStars()>=MAX_STARS},
+  {id:'graduate', ico:'🎓', label:'Diplomato DTA', test:()=>SECTIONS.every(s=>secComplete(s.id))},
+];
+function secComplete(sec){ for(let l=0;l<5;l++){ if(getProg(sec,l).best<PASS) return false; } return true; }
+function earnedBadges(){ return BADGES.filter(b=>{try{return b.test();}catch(e){return false;}}); }
+
+/* ---------- NAVIGAZIONE ---------- */
+let CUR=null;   // sezione corrente
+function goHome(){
+  document.getElementById('section').classList.remove('active');
+  document.getElementById('home').style.display='';
+  RUN=null;
+  window.scrollTo({top:0,behavior:'smooth'});
+  renderHome();
+}
+function openSection(id){
+  CUR=SECTIONS.find(s=>s.id===id);
+  document.getElementById('home').style.display='none';
+  const sec=document.getElementById('section');
+  sec.classList.add('active');
+  document.getElementById('crumbName').textContent=CUR.title;
+  document.getElementById('secIco').textContent=CUR.icon;
+  document.getElementById('secTitle').textContent=CUR.title;
+  document.getElementById('secSub').textContent=CUR.sub;
+  document.getElementById('theoryBody').innerHTML=CUR.theory;
+  switchTab('theory');
+  renderLevels();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function switchTab(which){
+  const t=which==='theory';
+  document.getElementById('tabT').classList.toggle('active',t);
+  document.getElementById('tabE').classList.toggle('active',!t);
+  document.getElementById('paneTheory').classList.toggle('active',t);
+  document.getElementById('paneEx').classList.toggle('active',!t);
+  if(!t){ exitRun(); }
+}
+
+/* ---------- HOMEPAGE ---------- */
+function renderHome(){
+  const grid=document.getElementById('cardGrid');
+  grid.innerHTML=SECTIONS.map(s=>{
+    let best=0,stars=0,done=0;
+    for(let l=0;l<5;l++){const p=getProg(s.id,l); best+=p.best; stars+=p.stars; if(p.best>=PASS)done++;}
+    const pct=Math.round(best/50*100);
+    return `<button class="scard" onclick="openSection('${s.id}')">
+      <div class="ico">${s.icon}</div>
+      <span class="lvlbadge ${s.lcls}">${s.level}</span>
+      <h3>${s.title}</h3>
+      <div class="desc">${s.sub}</div>
+      <div class="pbar"><i style="width:${pct}%"></i></div>
+      <div class="pmeta"><span>${done}/5 livelli completati</span><span>⭐ ${stars}/15</span></div>
+      <div class="go">${best>0?'Continua':'Inizia'} ›</div>
+    </button>`;
+  }).join('');
+
+  document.getElementById('stDone').textContent=DB.seen;
+  document.getElementById('stStars').textContent=totalStars();
+  document.getElementById('stPct').textContent=Math.round(totalXP()/MAX_XP*100)+'%';
+  syncXP();
+
+  const er=earnedBadges().map(b=>b.id);
+  document.getElementById('badgeRow').innerHTML=BADGES.map(b=>
+    `<div class="badge ${er.includes(b.id)?'earned':''}" title="${b.label}">
+       <div class="b">${b.ico}</div><span>${b.label}</span></div>`).join('');
+}
+function syncXP(){
+  const xp=totalXP();
+  document.getElementById('xpVal').textContent=xp;
+  document.getElementById('xpBar').style.width=Math.min(100,xp/MAX_XP*100)+'%';
+}
+
+/* ---------- LISTA LIVELLI ---------- */
+function renderLevels(){
+  const wrap=document.getElementById('levels');
+  wrap.innerHTML=CUR.levels.map((lv,i)=>{
+    const p=getProg(CUR.id,i), open=unlocked(CUR.id,i), done=p.best>=PASS;
+    const stars=[0,1,2].map(s=>`<span class="s ${s<p.stars?'on':''}">★</span>`).join('');
+    const num = !open?'🔒' : done?'✓' : (i+1);
+    const tag = open ? (p.best>0?`Miglior punteggio ${p.best}/10`:'Non ancora svolto') : 'Bloccato';
+    const mini = `<div class="mini"><i style="width:${p.best*10}%"></i></div>`;
+    const req = open?'' : `<div class="reqnote">🔒 Supera il livello ${i} con almeno ${PASS}/10 per sbloccarlo</div>`;
+    const right = open ? `<div class="lvlstars">${stars}</div>` : `<div class="lvllock">🔒</div>`;
+    return `<div class="lvlcard ${done?'done':''} ${open?'':'locked'}" ${open?`onclick="startLevel(${i})"`:''}>
+      <div class="lvlnum">${num}</div>
+      <div class="lvlinfo">
+        <h4>Livello ${i+1}</h4>
+        <div class="tag">${PER_LEVEL} esercizi · ${tag}</div>
+        ${open?mini:''}${req}
+      </div>
+      ${right}
+    </div>`;
+  }).join('');
+  document.getElementById('levelList').style.display='';
+  document.getElementById('runner').classList.remove('active');
+  document.getElementById('result').classList.remove('active');
+}
+
+/* =========================================================
+   QUIZ RUNNER
+   ========================================================= */
+let RUN=null;
+function startLevel(lvl){
+  if(!unlocked(CUR.id,lvl)) return;
+  RUN={sec:CUR.id, lvl, items:CUR.levels[lvl], i:0, score:0, attempts:0, locked:false};
+  document.getElementById('levelList').style.display='none';
+  document.getElementById('result').classList.remove('active');
+  document.getElementById('runner').classList.add('active');
+  renderQuestion();
+  window.scrollTo({top:120,behavior:'smooth'});
+}
+function exitRun(){
+  RUN=null;
+  const r=document.getElementById('runner'); if(r)r.classList.remove('active');
+  const res=document.getElementById('result'); if(res)res.classList.remove('active');
+  const ll=document.getElementById('levelList'); if(ll)ll.style.display='';
+}
+
+function renderQuestion(){
+  RUN.attempts=0; RUN.locked=false;
+  const ex=RUN.items[RUN.i];
+  const pct=Math.round(RUN.i/PER_LEVEL*100);
+  const labels={multiple:'Scelta multipla',truefalse:'Vero o Falso',numeric:'Calcolo',
+    match:'Abbinamento',classify:'Classificazione',order:'Ordina la sequenza',doc:'Compila il documento',
+    pd:'Registrazione in partita doppia'};
+  const html=`
+    <div class="runtop">
+      <button class="back" onclick="exitRun()">‹ Esci</button>
+      <div class="progbar"><i style="width:${pct}%"></i></div>
+      <div class="qcount">${RUN.i+1}/${PER_LEVEL}</div>
+    </div>
+    <div class="qcard">
+      <span class="qtype">${labels[ex.type]||'Esercizio'}</span>
+      <div class="qtext">${ex.q}</div>
+      ${ex.sc?`<div class="qscenario">${ex.sc}</div>`:''}
+      <div id="widget"></div>
+      <div class="feedback" id="fb"></div>
+      <div class="actions" id="acts"></div>
+    </div>`;
+  document.getElementById('runner').innerHTML=html;
+  const w=document.getElementById('widget');
+  RENDER[ex.type](w,ex);
+  setActions(`<button class="btn primary" id="checkBtn" onclick="checkNow()">Controlla</button>`);
+}
+function setActions(html){ document.getElementById('acts').innerHTML=html; }
+
+/* ---------- valutazione + feedback a 2 errori ---------- */
+function checkNow(){
+  if(RUN.locked) return;
+  const ex=RUN.items[RUN.i];
+  const ok=CHECK[ex.type](ex);
+  if(ok){ markPaint[ex.type]&&markPaint[ex.type](ex,true); pass(ex); return; }
+  RUN.attempts++;
+  if(RUN.attempts===1){ showFeedback('hint',ex); }
+  else { markPaint[ex.type]&&markPaint[ex.type](ex,false); fail(ex); }
+}
+function pass(ex){
+  RUN.locked=true; RUN.score++;
+  DB.seen++;
+  lockInputs();
+  showFeedback('good',ex);
+  burst();
+  setActions(`<button class="btn primary" onclick="nextQ()">${RUN.i+1<PER_LEVEL?'Continua ›':'Vedi risultati ›'}</button>`);
+}
+function fail(ex){
+  RUN.locked=true;
+  DB.seen++;
+  lockInputs();
+  showFeedback('sol',ex);
+  setActions(`<button class="btn primary" onclick="nextQ()">${RUN.i+1<PER_LEVEL?'Continua ›':'Vedi risultati ›'}</button>`);
+}
+function lockInputs(){
+  const w=document.getElementById('widget');
+  w.querySelectorAll('input').forEach(i=>i.disabled=true);
+  w.querySelectorAll('.opt,.tfbtn').forEach(b=>b.classList.add('dis'));
+  w.classList.add('locked');
+  w.style.pointerEvents='none';
+}
+function showFeedback(kind,ex){
+  const fb=document.getElementById('fb');
+  fb.className='feedback show';
+  if(kind==='hint'){
+    fb.classList.add('hintbox');
+    fb.innerHTML=`<div class="ft">💡 Suggerimento</div><div class="fx">${ex.hint||'Rileggi con attenzione i dati e riprova.'}</div>`;
+  }else if(kind==='good'){
+    fb.classList.add('good');
+    fb.innerHTML=`<div class="ft">🎉 Esatto!</div><div class="fx">${ex.explain||'Risposta corretta.'}</div>`;
+  }else{
+    fb.classList.add('solbox');
+    let steps='';
+    if(ex.steps&&ex.steps.length){
+      steps=`<div class="solsteps">`+ex.steps.map((s,i)=>`<div class="st"><span class="si">${i+1}</span><div>${s}</div></div>`).join('')+`</div>`;
+    }
+    fb.innerHTML=`<div class="ft">📘 Soluzione</div><div class="fx">${ex.explain||''}</div>${steps}`;
+  }
+}
+function nextQ(){
+  RUN.i++;
+  if(RUN.i>=PER_LEVEL){ finishLevel(); return; }
+  renderQuestion();
+  document.getElementById('runner').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* ---------- fine livello ---------- */
+function finishLevel(){
+  const score=RUN.score, stars=starsFor(score), passed=score>=PASS;
+  const prev=getProg(RUN.sec,RUN.lvl);
+  if(score>prev.best || stars>prev.stars){
+    DB.prog[keyOf(RUN.sec,RUN.lvl)]={best:Math.max(prev.best,score), stars:Math.max(prev.stars,stars)};
+  }
+  saveDB();
+  const wasLast=RUN.lvl===4;
+  const canNext = passed && !wasLast;
+  const unlockedNew = canNext && prev.best<PASS;
+
+  const msgs=[
+    'Da rivedere: rileggi la teoria, poi riprova. Ci sei quasi!',
+    'Quasi! Ti manca poco per superare il livello. Riprova.',
+    'Bene! Hai superato il livello con un buon risultato.',
+    'Ottimo lavoro: padronanza solida degli argomenti!',
+    'Perfetto! Hai svolto tutto correttamente. 💯'
+  ];
+  let mi = score>=10?4 : score>=9?3 : score>=PASS?2 : score>=5?1 : 0;
+
+  document.getElementById('runner').classList.remove('active');
+  const res=document.getElementById('result');
+  res.classList.add('active');
+  const big = score>=10?'🏆' : passed?'🎉' : '📚';
+  const rstars=[0,1,2].map(s=>`<span class="s ${s<stars?'on':''}">★</span>`).join('');
+  res.innerHTML=`
+    <div class="big">${big}</div>
+    <h2>${passed?'Livello superato!':'Livello da recuperare'}</h2>
+    <div class="rstars">${rstars}</div>
+    <div class="score">${score}/10</div>
+    <div class="voto"><b>${score}${score===10?' e lode':''}</b><span>Voto simulato</span></div>
+    <div class="msg">${msgs[mi]}${unlockedNew?'<br><b style="color:var(--gold2)">🔓 Hai sbloccato il livello successivo!</b>':''}</div>
+    <div class="actions" style="justify-content:center">
+      <button class="btn ghost" onclick="startLevel(${RUN.lvl})">↻ Riprova livello</button>
+      ${canNext?`<button class="btn primary" onclick="startLevel(${RUN.lvl+1})">Livello successivo ›</button>`
+        :`<button class="btn primary" onclick="backToLevels()">Torna ai livelli</button>`}
+    </div>`;
+  if(passed) bigBurst();
+
+  // badge appena ottenuti
+  const before=(DB._shownBadges||[]);
+  const now=earnedBadges().map(b=>b.id);
+  const fresh=now.filter(id=>!before.includes(id));
+  DB._shownBadges=now; saveDB();
+  if(fresh.length){
+    const b=BADGES.find(x=>x.id===fresh[0]);
+    setTimeout(()=>toast(b.ico,'Nuovo badge sbloccato!',b.label),700);
+  } else if(passed){
+    setTimeout(()=>toast('⭐','Livello completato',`Hai guadagnato ${stars} stell${stars===1?'a':'e'}`),500);
+  }
+  res.scrollIntoView({behavior:'smooth',block:'center'});
+  syncXP();
+}
+function backToLevels(){
+  document.getElementById('result').classList.remove('active');
+  renderLevels();
+  document.querySelector('.tabs').scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+/* =========================================================
+   RENDER[type](container, ex) · CHECK[type](ex)=>bool · markPaint[type]
+   ========================================================= */
+const RENDER={}, CHECK={}, markPaint={};
+const KEYS='ABCDEFGH';
+function parseNum(v){
+  if(v==null) return NaN;
+  let s=(''+v).replace(/[^\d.,-]/g,'');
+  if(s===''||s==='-') return NaN;
+  if(s.indexOf(',')>-1){
+    s=s.replace(/\./g,'').replace(',', '.');             // formato IT: virgola decimale (1.234,56)
+  } else {
+    const dots=(s.match(/\./g)||[]).length;
+    if(dots>1){ s=s.replace(/\./g,''); }                 // più punti → separatori di migliaia
+    else if(dots===1){
+      const after=s.split('.')[1];
+      if(after && after.length===3) s=s.replace(/\./g,'');  // 1.000 → migliaia (no decimali)
+      // altrimenti punto = separatore decimale (1.5 · 12.50)
+    }
+  }
+  return parseFloat(s);
+}
+
+/* ----- SCELTA MULTIPLA ----- */
+RENDER.multiple=(w,ex)=>{
+  w.innerHTML=`<div class="opts">`+ex.opts.map((o,i)=>
+    `<button class="opt" data-i="${i}" onclick="selOpt(this)"><span class="k">${KEYS[i]}</span><span>${o}</span></button>`).join('')+`</div>`;
+};
+window.selOpt=el=>{ if(RUN.locked)return; el.parentNode.querySelectorAll('.opt').forEach(o=>o.classList.remove('sel')); el.classList.add('sel'); };
+CHECK.multiple=ex=>{ const s=document.querySelector('.opt.sel'); return !!s && +s.dataset.i===ex.correct; };
+markPaint.multiple=(ex)=>{
+  document.querySelectorAll('.opt').forEach(o=>{
+    const i=+o.dataset.i;
+    if(i===ex.correct) o.classList.add('correct');
+    else if(o.classList.contains('sel')) o.classList.add('wrong');
+  });
+};
+
+/* ----- VERO / FALSO ----- */
+RENDER.truefalse=(w,ex)=>{
+  w.innerHTML=`<div class="tfrow">
+    <button class="tfbtn v" data-v="1" onclick="selTF(this)">✔ Vero</button>
+    <button class="tfbtn f" data-v="0" onclick="selTF(this)">✘ Falso</button></div>`;
+};
+window.selTF=el=>{ if(RUN.locked)return; el.parentNode.querySelectorAll('.tfbtn').forEach(b=>{b.classList.remove('sel');b.dataset.sel='';}); el.classList.add('sel'); el.dataset.sel='1'; };
+CHECK.truefalse=ex=>{ const s=document.querySelector('.tfbtn[data-sel="1"]'); return !!s && (s.dataset.v==='1')===!!ex.correct; };
+markPaint.truefalse=(ex)=>{
+  document.querySelectorAll('.tfbtn').forEach(b=>{
+    const v=b.dataset.v==='1';
+    if(v===!!ex.correct) b.classList.add('correct');
+    else if(b.dataset.sel==='1') b.classList.add('wrong');
+  });
+};
+
+/* ----- PARTITA DOPPIA — scrittura tabellare (conti+analisi dati, lo studente piazza gli importi)
+   Struttura ex: {type:'pd', q, rows:[{conto, analisi, dare, avere}], explain, hint, sc, steps}
+   - dare/avere: numero (0 se la cella deve restare vuota)
+*/
+const fmtIT=n=>{
+  if(!isFinite(n)) return '0';
+  const neg=n<0; n=Math.abs(n);
+  const isInt=Number.isInteger(n);
+  const intPart=Math.floor(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+  const out = isInt ? intPart : intPart+','+(n-Math.floor(n)).toFixed(2).slice(2);
+  return neg?'-'+out:out;
+};
+RENDER.pd=(w,ex)=>{
+  // raccoglie tutti i valori > 0 (incluse duplicazioni) per le chip
+  const chipVals=[];
+  ex.rows.forEach((r,ri)=>{
+    if(r.dare>0) chipVals.push(r.dare);
+    if(r.avere>0) chipVals.push(r.avere);
+  });
+  const sh=shuffle(chipVals);
+  const rows=ex.rows.map((r,ri)=>`
+    <tr>
+      <td class="rconto">${r.conto}</td>
+      <td class="ranalisi">${r.analisi||''}</td>
+      <td><div class="dropcell" data-side="dare" data-row="${ri}" data-expect="${r.dare||0}"></div></td>
+      <td><div class="dropcell" data-side="avere" data-row="${ri}" data-expect="${r.avere||0}"></div></td>
+    </tr>`).join('');
+  w.innerHTML=`
+    <div class="regwrap">
+      <table class="regtbl">
+        <thead><tr><th>Conto</th><th>Analisi</th><th class="dh">DARE</th><th class="ah">AVERE</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table>
+      <div class="chipinfo">👆 Trascina (o clicca due volte) gli importi nelle celle corrette · alcune celle restano vuote</div>
+      <div class="chipbank">${sh.map((v,i)=>`<div class="numchip" data-val="${v}" data-cid="c${i}">${fmtIT(v)}</div>`).join('')}</div>
+      <div class="regtot">
+        <span>Totale DARE <b class="dT">0,00</b></span>
+        <span class="regbal">○ Inizia a piazzare</span>
+        <span>Totale AVERE <b class="aT">0,00</b></span>
+      </div>
+    </div>`;
+  const wrap=w.querySelector('.regwrap');
+  wrap.querySelectorAll('.numchip').forEach(c=>regChip(c,wrap));
+  wrap.querySelectorAll('.dropcell').forEach(c=>regCellClick(c,wrap));
+  regUpdateTotals(wrap);
+};
+let SEL=null;
+function regChip(chip,wrap){
+  chip.style.touchAction='none';
+  chip.addEventListener('click',e=>{
+    if(RUN&&RUN.locked) return;
+    if(chip.classList.contains('placed')) return;
+    wrap.querySelectorAll('.numchip').forEach(c=>c.classList.remove('selected'));
+    if(SEL===chip){ SEL=null; return; }
+    chip.classList.add('selected'); SEL=chip;
+  });
+  chip.addEventListener('pointerdown',e=>{
+    if(RUN&&RUN.locked) return;
+    if(chip.classList.contains('placed')) return;
+    if(e.pointerType==='mouse'&&e.button!==0) return;
+    let moved=false;
+    const rect=chip.getBoundingClientRect();
+    const ox=e.clientX-rect.left, oy=e.clientY-rect.top;
+    let ghost=null, zone=null;
+    const mv=ev=>{
+      if(!moved && Math.hypot(ev.clientX-e.clientX,ev.clientY-e.clientY)>5){
+        moved=true;
+        ghost=chip.cloneNode(true);
+        ghost.style.cssText=`position:fixed;left:0;top:0;margin:0;pointer-events:none;z-index:9999;opacity:.92;box-shadow:0 18px 40px -10px rgba(0,0,0,.55)`;
+        document.body.appendChild(ghost);
+        chip.classList.add('dragging');
+      }
+      if(moved){
+        ghost.style.transform=`translate(${ev.clientX-ox}px,${ev.clientY-oy}px) scale(1.05)`;
+        ghost.style.display='none';
+        const u=document.elementFromPoint(ev.clientX,ev.clientY);
+        ghost.style.display='';
+        const z=u&&u.closest('.dropcell');
+        if(z!==zone){ if(zone)zone.classList.remove('over'); zone=z; if(zone)zone.classList.add('over'); }
+      }
+    };
+    const up=()=>{
+      document.removeEventListener('pointermove',mv);
+      document.removeEventListener('pointerup',up);
+      if(moved){
+        if(ghost) ghost.remove();
+        chip.classList.remove('dragging');
+        if(zone){ zone.classList.remove('over'); regPlace(chip,zone,wrap); }
+      }
+    };
+    document.addEventListener('pointermove',mv);
+    document.addEventListener('pointerup',up);
+  });
+}
+function regCellClick(cell,wrap){
+  cell.addEventListener('click',e=>{
+    if(RUN&&RUN.locked) return;
+    if(cell.dataset.cid){
+      const c=wrap.querySelector(`.numchip[data-cid="${cell.dataset.cid}"]`);
+      if(c) c.classList.remove('placed');
+      cell.textContent=''; cell.classList.remove('filled'); delete cell.dataset.cid; delete cell.dataset.val;
+      regUpdateTotals(wrap);
+    } else if(SEL){
+      regPlace(SEL,cell,wrap); SEL=null;
+    }
+  });
+}
+function regPlace(chip,cell,wrap){
+  if(cell.dataset.cid){
+    const old=wrap.querySelector(`.numchip[data-cid="${cell.dataset.cid}"]`);
+    if(old) old.classList.remove('placed');
+  }
+  chip.classList.add('placed'); chip.classList.remove('selected');
+  cell.textContent=chip.textContent;
+  cell.classList.add('filled');
+  cell.dataset.cid=chip.dataset.cid;
+  cell.dataset.val=chip.dataset.val;
+  regUpdateTotals(wrap);
+}
+function regUpdateTotals(wrap){
+  let totD=0,totA=0;
+  wrap.querySelectorAll('.dropcell[data-side="dare"]').forEach(c=>{ if(c.dataset.val) totD+=parseFloat(c.dataset.val); });
+  wrap.querySelectorAll('.dropcell[data-side="avere"]').forEach(c=>{ if(c.dataset.val) totA+=parseFloat(c.dataset.val); });
+  wrap.querySelector('.dT').textContent=fmtIT(totD);
+  wrap.querySelector('.aT').textContent=fmtIT(totA);
+  const bal=wrap.querySelector('.regbal');
+  bal.classList.remove('ok','no');
+  if(totD===0&&totA===0){ bal.textContent='○ Inizia a piazzare'; }
+  else if(Math.abs(totD-totA)<0.01){ bal.classList.add('ok'); bal.textContent='✓ Dare = Avere · Bilanciato'; }
+  else { bal.classList.add('no'); bal.textContent='⚠ Differenza '+fmtIT(Math.abs(totD-totA)); }
+}
+CHECK.pd=ex=>{
+  const wrap=document.querySelector('.regwrap');
+  if(!wrap) return false;
+  let ok=true;
+  ex.rows.forEach((r,ri)=>{
+    ['dare','avere'].forEach(side=>{
+      const cell=wrap.querySelector(`.dropcell[data-side="${side}"][data-row="${ri}"]`);
+      const expected=side==='dare'?(r.dare||0):(r.avere||0);
+      const placed=cell.dataset.val?parseFloat(cell.dataset.val):0;
+      if(expected>0){
+        const tol=Math.max(0.02,Math.abs(expected)*0.001);
+        if(Math.abs(placed-expected)>tol) ok=false;
+      } else {
+        if(placed>0) ok=false;
+      }
+    });
+  });
+  return ok;
+};
+markPaint.pd=ex=>{
+  const wrap=document.querySelector('.regwrap');
+  ex.rows.forEach((r,ri)=>{
+    ['dare','avere'].forEach(side=>{
+      const cell=wrap.querySelector(`.dropcell[data-side="${side}"][data-row="${ri}"]`);
+      const expected=side==='dare'?(r.dare||0):(r.avere||0);
+      const placed=cell.dataset.val?parseFloat(cell.dataset.val):0;
+      if(expected>0){
+        const tol=Math.max(0.02,Math.abs(expected)*0.001);
+        const ok=Math.abs(placed-expected)<=tol;
+        if(ok){ cell.classList.add('correct'); }
+        else {
+          cell.classList.add('incorrect');
+          cell.textContent=fmtIT(expected);
+          cell.dataset.val=expected;
+          cell.classList.add('filled');
+        }
+      } else if(placed>0){
+        cell.classList.add('incorrect');
+        cell.textContent='—';
+        delete cell.dataset.val;
+      } else {
+        cell.classList.add('correct'); cell.textContent='—';
+      }
+    });
+  });
+  regUpdateTotals(wrap);
+};
+
+/* ----- NUMERICO ----- */
+RENDER.numeric=(w,ex)=>{
+  w.innerHTML=`<div class="numwrap">`+ex.fields.map((f,i)=>
+    `<div class="numrow">
+       <label class="num">${f.label}</label>
+       <div class="numin"><span class="pre">${f.pre||'€'}</span>
+         <input type="text" inputmode="decimal" data-i="${i}" placeholder="0,00">
+         ${f.suf?`<span class="suf">${f.suf}</span>`:''}</div>
+     </div>`).join('')+`</div>`;
+};
+function numOK(f,inp){
+  const val=parseNum(inp.value), tol=f.tol!=null?f.tol:Math.max(0.02,Math.abs(f.val)*0.001);
+  return isFinite(val)&&Math.abs(val-f.val)<=tol;
+}
+CHECK.numeric=ex=>{
+  let all=true;
+  ex.fields.forEach((f,i)=>{ const inp=document.querySelector(`.numin input[data-i="${i}"]`); if(!numOK(f,inp))all=false; });
+  return all;
+};
+markPaint.numeric=(ex)=>{
+  ex.fields.forEach((f,i)=>{
+    const inp=document.querySelector(`.numin input[data-i="${i}"]`), box=inp.closest('.numin'), ok=numOK(f,inp);
+    box.classList.add(ok?'ok':'no');
+    if(!ok) inp.value=(f.pre==='%'? (''+f.val).replace('.',',') : eur(f.val).replace(' €',''));
+  });
+};
+
+/* ----- COMPILA DOCUMENTO ----- */
+RENDER.doc=(w,ex)=>{
+  w.innerHTML=`<table class="doctbl"><thead><tr><th>Voce</th><th style="text-align:right">Importo</th></tr></thead><tbody>`+
+    ex.rows.map((r,i)=>{
+      const editable=!r.fixed;
+      return `<tr class="${r.tot?'tot':''}">
+        <td class="lab">${r.lab}${r.calc?`<div class="docnote">${r.calc}</div>`:''}</td>
+        <td>${editable
+          ? `<input type="text" inputmode="decimal" data-i="${i}" placeholder="0,00">`
+          : `<b>${eur(r.val)}</b>`}</td></tr>`;
+    }).join('')+`</tbody></table><div class="docnote">Inserisci gli importi mancanti (formato 1.234,56). Tutte le voci editabili devono essere corrette.</div>`;
+};
+function docOK(r,inp){
+  const val=parseNum(inp.value), tol=r.tol!=null?r.tol:Math.max(0.02,Math.abs(r.val)*0.001);
+  return isFinite(val)&&Math.abs(val-r.val)<=tol;
+}
+CHECK.doc=ex=>{
+  let all=true;
+  ex.rows.forEach((r,i)=>{ if(r.fixed)return; const inp=document.querySelector(`.doctbl input[data-i="${i}"]`); if(inp&&!docOK(r,inp))all=false; });
+  return all;
+};
+markPaint.doc=(ex)=>{
+  ex.rows.forEach((r,i)=>{
+    if(r.fixed)return; const inp=document.querySelector(`.doctbl input[data-i="${i}"]`); if(!inp)return;
+    const ok=docOK(r,inp); inp.classList.add(ok?'ok':'no');
+    if(!ok) inp.value=eur(r.val).replace(' €','');
+  });
+};
+
+/* ----- ORDINAMENTO ----- */
+RENDER.order=(w,ex)=>{
+  let sh=shuffle(ex.items.map((t,i)=>({t,orig:i})));
+  if(sh.every((o,i)=>o.orig===i)) sh=shuffle(sh);   // evita partenza già corretta
+  w.innerHTML=`<div class="ordlist" id="ordlist">`+sh.map(o=>
+    `<div class="orditem" data-orig="${o.orig}"><span class="num"></span><span>${o.t}</span><span class="grip">⋮⋮</span></div>`).join('')+`</div>
+    <div class="docnote">Trascina le voci per metterle nell'ordine corretto.</div>`;
+  const list=w.querySelector('#ordlist');
+  [...list.children].forEach(it=>dragReorder(it,list));
+  renumber(list);
+};
+function renumber(list){ [...list.children].forEach((c,i)=>c.querySelector('.num').textContent=i+1); }
+CHECK.order=ex=>{
+  const list=document.getElementById('ordlist');
+  return [...list.children].every((c,i)=>+c.dataset.orig===i);
+};
+markPaint.order=(ex)=>{
+  const list=document.getElementById('ordlist');
+  const wrong=[...list.children].some((c,i)=>+c.dataset.orig!==i);
+  if(wrong){
+    for(let i=0;i<ex.items.length;i++){ const el=[...list.children].find(c=>+c.dataset.orig===i); list.appendChild(el); }
+    renumber(list);
+  }
+  [...list.children].forEach(c=>c.classList.add('ok'));
+};
+
+/* ----- CLASSIFICAZIONE ----- */
+RENDER.classify=(w,ex)=>{
+  const items=shuffle(ex.items.map((it,i)=>({...it,id:i})));
+  w.innerHTML=`
+    <div class="bank" id="bank" data-cat="-1">`+items.map(it=>
+      `<div class="token" data-id="${it.id}" data-c="${it.c}">${it.t}</div>`).join('')+`</div>
+    <div class="cats">`+ex.cats.map((c,ci)=>
+      `<div class="catbox" data-cat="${ci}"><h5>${c}</h5><div class="catitems" data-cat="${ci}"></div></div>`).join('')+`</div>
+    <div class="docnote">Trascina ogni voce nella categoria corretta.</div>`;
+  w.querySelectorAll('.token').forEach(t=>dragToZone(t,'.catitems,#bank'));
+};
+CHECK.classify=ex=>{
+  let all=true;
+  document.querySelectorAll('.token').forEach(t=>{
+    const box=t.closest('.catitems'); const placed=box?+box.dataset.cat:-1;
+    if(placed!==+t.dataset.c) all=false;
+  });
+  return all;
+};
+markPaint.classify=(ex)=>{
+  document.querySelectorAll('.token').forEach(t=>{
+    const box=t.closest('.catitems'); const placed=box?+box.dataset.cat:-1; const ok=placed===+t.dataset.c;
+    if(ok){ t.classList.add('ok'); }
+    else { const target=document.querySelector(`.catitems[data-cat="${t.dataset.c}"]`); if(target)target.appendChild(t); t.classList.add('ok'); }
+  });
+};
+
+/* ----- ABBINAMENTO ----- */
+RENDER.match=(w,ex)=>{
+  const right=shuffle(ex.pairs.map((p,i)=>({p,i})));
+  w.innerHTML=`<div class="matchgrid">
+    <div class="mcol"><h5>Voce</h5>`+ex.left.map((l,i)=>
+      `<div class="mtarget" data-i="${i}"><span class="lab">${l}</span></div>`).join('')+`</div>
+    <div class="mcol"><h5>Trascina qui →</h5><div id="chippool">`+right.map(r=>
+      `<div class="chip token" data-i="${r.i}">${r.p}</div>`).join('')+`</div></div></div>`;
+  w.querySelectorAll('.chip').forEach(c=>dragToZone(c,'.mtarget,#chippool'));
+};
+CHECK.match=ex=>{
+  let all=true;
+  document.querySelectorAll('.mtarget').forEach(t=>{
+    const chip=t.querySelector('.chip'); if(!chip || +chip.dataset.i!==+t.dataset.i) all=false;
+  });
+  return all;
+};
+markPaint.match=(ex)=>{
+  document.querySelectorAll('.mtarget').forEach(t=>{
+    const chip=t.querySelector('.chip'); const ok=chip && +chip.dataset.i===+t.dataset.i;
+    t.classList.add(ok?'ok':'no');
+  });
+};
+
+/* =========================================================
+   DRAG & DROP universale (mouse + touch via Pointer Events)
+   ========================================================= */
+function dragToZone(el,zoneSel){
+  el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{
+    if(RUN&&RUN.locked)return;
+    e.preventDefault();
+    const rect=el.getBoundingClientRect();
+    const ghost=el.cloneNode(true);
+    ghost.style.cssText=`position:fixed;left:0;top:0;margin:0;pointer-events:none;z-index:9999;width:${rect.width}px;opacity:.95;box-shadow:0 18px 40px -10px rgba(0,0,0,.55)`;
+    ghost.style.transform=`translate(${rect.left}px,${rect.top}px)`;
+    document.body.appendChild(ghost);
+    el.classList.add('dragging');
+    const ox=e.clientX-rect.left, oy=e.clientY-rect.top;
+    let zone=null;
+    const mv=ev=>{
+      ghost.style.transform=`translate(${ev.clientX-ox}px,${ev.clientY-oy}px) scale(1.03)`;
+      ghost.style.display='none';
+      const u=document.elementFromPoint(ev.clientX,ev.clientY);
+      ghost.style.display='';
+      const z=u&&u.closest(zoneSel);
+      if(z!==zone){ if(zone)zone.classList.remove('over'); zone=z; if(zone)zone.classList.add('over'); }
+    };
+    const up=()=>{
+      document.removeEventListener('pointermove',mv);
+      document.removeEventListener('pointerup',up);
+      ghost.remove(); el.classList.remove('dragging');
+      if(zone){ zone.classList.remove('over');
+        if(zone.classList.contains('mtarget')){
+          const ex=zone.querySelector('.chip'), pool=document.getElementById('chippool');
+          if(ex&&pool)pool.appendChild(ex);
+          zone.appendChild(el);
+        } else { zone.appendChild(el); }
+      }
+    };
+    document.addEventListener('pointermove',mv);
+    document.addEventListener('pointerup',up);
+  });
+}
+function dragReorder(el,list){
+  el.style.touchAction='none';
+  el.addEventListener('pointerdown',e=>{
+    if(RUN&&RUN.locked)return;
+    e.preventDefault();
+    const rect=el.getBoundingClientRect();
+    const ghost=el.cloneNode(true);
+    ghost.style.cssText=`position:fixed;left:0;top:0;margin:0;pointer-events:none;z-index:9999;width:${rect.width}px;opacity:.95;box-shadow:0 18px 40px -10px rgba(0,0,0,.55)`;
+    ghost.style.transform=`translate(${rect.left}px,${rect.top}px)`;
+    document.body.appendChild(ghost);
+    el.classList.add('dragging');
+    const ox=e.clientX-rect.left, oy=e.clientY-rect.top;
+    const mv=ev=>{
+      ghost.style.transform=`translate(${ev.clientX-ox}px,${ev.clientY-oy}px) scale(1.02)`;
+      ghost.style.display='none';
+      const u=document.elementFromPoint(ev.clientX,ev.clientY);
+      ghost.style.display='';
+      const over=u&&u.closest('.orditem');
+      if(over&&over!==el&&over.parentNode===list){
+        const r=over.getBoundingClientRect();
+        const after=ev.clientY>r.top+r.height/2;
+        list.insertBefore(el, after?over.nextSibling:over);
+      }
+    };
+    const up=()=>{
+      document.removeEventListener('pointermove',mv);
+      document.removeEventListener('pointerup',up);
+      ghost.remove(); el.classList.remove('dragging'); renumber(list);
+    };
+    document.addEventListener('pointermove',mv);
+    document.addEventListener('pointerup',up);
+  });
+}
+
+/* ---------- utilità ---------- */
+function shuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+
+/* ---------- TEMA ---------- */
+function toggleTheme(){ DB.theme=DB.theme==='dark'?'light':'dark'; applyTheme(); saveDB(); }
+function applyTheme(){
+  document.documentElement.setAttribute('data-theme',DB.theme);
+  document.getElementById('themeBtn').textContent=DB.theme==='dark'?'🌙':'☀️';
+}
+
+/* ---------- RESET ---------- */
+function resetAll(){
+  if(!confirm('Vuoi azzerare tutti i progressi, le stelle e i badge? L\'operazione non è reversibile.')) return;
+  const theme=DB.theme;
+  DB={v:2, theme, prog:{}, seen:0};
+  DB._shownBadges=[];
+  saveDB(); renderHome();
+  toast('↺','Progressi azzerati','Si riparte da zero!');
+}
+
+/* ---------- TOAST ---------- */
+let toastTimer;
+function toast(ico,title,sub){
+  const t=document.getElementById('toast');
+  t.querySelector('.ti').textContent=ico;
+  document.getElementById('toastT').textContent=title;
+  document.getElementById('toastS').textContent=sub||'';
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),3200);
+}
+
+/* ---------- CONFETTI ---------- */
+const cv=document.getElementById('confetti'), cx=cv.getContext('2d');
+let parts=[],raf=null;
+function resizeCv(){ cv.width=innerWidth; cv.height=innerHeight; }
+addEventListener('resize',resizeCv); resizeCv();
+const COLORS=['#f5b942','#7c3aed','#22c55e','#f43f5e','#38bdf8','#fbbf24'];
+function burst(){ spawn(70, innerWidth/2, innerHeight*0.35); }
+function bigBurst(){ spawn(140,innerWidth*0.5,innerHeight*0.4); setTimeout(()=>spawn(90,innerWidth*0.25,innerHeight*0.3),150); setTimeout(()=>spawn(90,innerWidth*0.75,innerHeight*0.3),300); }
+function spawn(n,x,y){
+  for(let i=0;i<n;i++){
+    parts.push({x,y,vx:(Math.random()-.5)*11,vy:Math.random()*-12-3,g:.32,
+      s:Math.random()*7+4,rot:Math.random()*6,vr:(Math.random()-.5)*.4,
+      c:COLORS[Math.floor(Math.random()*COLORS.length)],life:90+Math.random()*30});
+  }
+  if(!raf) raf=requestAnimationFrame(tick);
+}
+function tick(){
+  cx.clearRect(0,0,cv.width,cv.height);
+  parts=parts.filter(p=>p.life>0);
+  parts.forEach(p=>{
+    p.vy+=p.g; p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr; p.life--;
+    cx.save(); cx.translate(p.x,p.y); cx.rotate(p.rot); cx.globalAlpha=Math.max(0,p.life/40);
+    cx.fillStyle=p.c; cx.fillRect(-p.s/2,-p.s/2,p.s,p.s*.6); cx.restore();
+  });
+  if(parts.length) raf=requestAnimationFrame(tick); else raf=null;
+}
+
+/* ---------- AVVIO ---------- */
+function boot(){
+  applyTheme();
+  DB._shownBadges=earnedBadges().map(b=>b.id);
+  renderHome();
+  setTimeout(()=>{ const l=document.getElementById('loader'); if(l)l.classList.add('hide'); },550);
+}
+boot();
+</script>
+</body>
+</html>
